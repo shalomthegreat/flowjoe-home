@@ -8,9 +8,9 @@
 (function () {
   const MEDIA = "https://files.flowjoe.app/watch/";
   const VERSION = "7";
-  const CATEGORIES = {writing: "Writing & Publishing", games: "Game Making", services: "Professional Services", development: "Development", design: "Design & Creative", teams: "Teams & Training"};
+  const CATEGORIES = {writing: "Writing & Publishing", games: "Game Making", services: "Professional Services", development: "Development", design: "Design & Creative", teams: "Teams & Training", music: "Music & Video"};
   const FILMS = [
-    {id: "hero-one-flow", added: "2026-11-19T22:57", title: "One flow", line: "A short film in production, from first idea to final cut, kept in one flow.", dur: "0:35", cats: ["writing"]},
+    {id: "hero-one-flow", added: "2026-11-19T22:57", title: "One flow", line: "A short film in production, from first idea to final cut, kept in one flow.", dur: "0:35", cats: ["writing", "music"]},
     {id: "world-builder", added: "2026-11-19T22:57", title: "You’re a world builder", line: "A whole story bible, and Joe finds every name spelled two ways.", dur: "1:14", cats: ["writing", "games"], credit: "Fallenbrooke Rising, by JJ Silver."},
     {id: "graphic-novelist", added: "2026-11-19T22:57", title: "You’re a graphic novelist", line: "Scripts, sketches and pages side by side, for one book.", dur: "0:32", cats: ["writing"]},
     {id: "dungeon-master", added: "2026-11-19T22:57", title: "You’re a dungeon master", line: "Three weeks between sessions. Joe finds the promise the party made a ferryman.", dur: "1:05", cats: ["games"]},
@@ -23,7 +23,8 @@
     {id: "business-owner", added: "2026-11-20T20:01", title: "You’re a business owner", line: "A coffee roaster asks Joe once, and each Monday Joe finds new places to call.", dur: "1:48", cats: ["services"]},
     {id: "graphic-designer", added: "2026-11-21T03:51", title: "You’re a graphic designer", line: "Two branches, one link, nothing to install, and the client writes back.", dur: "1:26", cats: ["design", "teams"]},
     {id: "corporate-trainer", added: "2026-11-22T00:03", title: "You’re a corporate trainer", line: "Two new starters, three time zones. Dana presents once, and everyone sees what she sees.", dur: "1:23", cats: ["teams", "services"]},
-    {id: "video-game-developer", added: "2026-11-22T12:45", title: "You’re a video game developer", line: "Mochi Meadow: ten sky islands, the code beside the plan, and the playtest note that made the boss lair harder.", dur: "1:34", cats: ["games", "development"], credit: "Mochi Meadow, by the FlowJoe team."}
+    {id: "video-game-developer", added: "2026-11-22T12:45", title: "You’re a video game developer", line: "Mochi Meadow: ten sky islands, the code beside the plan, and the playtest note that made the boss lair harder.", dur: "1:34", cats: ["games", "development"], credit: "Mochi Meadow, by the FlowJoe team."},
+    {id: "music-producer", added: "2026-11-30T01:40", title: "You’re a music producer", line: "Your single goes on the timeline, and the music video goes inside the picture on your wall.", dur: "1:58", cats: ["music", "design"], credit: "Poster on the Wall, by D. Votino.", wideOnly: true}
   ];
 
   // A film may carry `wideOnly: true` while its vertical cut is not uploaded yet: Vertical then plays the widescreen file. Remove the flag when <id>-tall.mp4 is up.
