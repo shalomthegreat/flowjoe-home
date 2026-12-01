@@ -8,7 +8,7 @@
 (function () {
   const MEDIA = "https://files.flowjoe.app/watch/";
   const VERSION = "11";
-  const CATEGORIES = {writing: "Writing & Publishing", games: "Game Making", services: "Professional Services", development: "Development", design: "Design & Creative", teams: "Teams & Training", music: "Music & Video"};
+  const CATEGORIES = {writing: "Writing & Publishing", games: "Game Making", services: "Professional Services", development: "Development", design: "Design & Creative", teams: "Teams & Training", music: "Music & Video", science: "Science & Research"};
   const FILMS = [
     {id: "hero-one-flow", added: "2026-11-19T22:57", title: "One flow", line: "A short film in production, from first idea to final cut, kept in one flow.", dur: "0:35", cats: ["writing", "music"]},
     {id: "world-builder", added: "2026-11-19T22:57", title: "You’re a world builder", line: "A whole story bible, and Joe finds every name spelled two ways.", dur: "1:14", cats: ["writing", "games"], credit: "Fallenbrooke Rising, by JJ Silver."},
@@ -24,7 +24,8 @@
     {id: "graphic-designer", added: "2026-11-21T03:51", title: "You’re a graphic designer", line: "Two branches, one link, nothing to install, and the client writes back.", dur: "1:26", cats: ["design", "teams"]},
     {id: "corporate-trainer", added: "2026-11-22T00:03", title: "You’re a corporate trainer", line: "Two new starters, three time zones. Dana presents once, and everyone sees what she sees.", dur: "1:23", cats: ["teams", "services"]},
     {id: "video-game-developer", added: "2026-11-22T12:45", title: "You’re a video game developer", line: "Mochi Meadow: ten sky islands, the code beside the plan, and the playtest note that made the boss lair harder.", dur: "1:34", cats: ["games", "development"], credit: "Mochi Meadow, by the FlowJoe team."},
-    {id: "music-producer", added: "2026-11-30T01:40", title: "You’re a music producer", line: "Your single goes on the timeline, and the music video goes inside the picture on your wall.", dur: "1:58", cats: ["music", "design"], credit: "Poster on the Wall, by D. Votino."}
+    {id: "music-producer", added: "2026-11-30T01:40", title: "You’re a music producer", line: "Your single goes on the timeline, and the music video goes inside the picture on your wall.", dur: "1:58", cats: ["music", "design"], credit: "Poster on the Wall, by D. Votino."},
+    {id: "researcher", added: "2026-11-30T21:40", title: "You’re a researcher", line: "You chase a pattern in the periodic table, and Joe helps you test it, write it up and put it where the world can check it.", dur: "1:52", cats: ["science", "writing"], credit: "The 44 Ladder, by L. Daniel Votino."}
   ];
 
   // A film may carry `wideOnly: true` while its vertical cut is not uploaded yet: Vertical then plays the widescreen file. Remove the flag when <id>-tall.mp4 is up.
