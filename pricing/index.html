@@ -77,9 +77,9 @@
     <section class="pricing-hero">
       <div class="container">
         <span class="eyebrow" data-reveal>Planned pricing</span>
-        <h1 class="hero__title" data-reveal data-reveal-delay="1">Free on your computer. <span class="accent">Paid when you share.</span></h1>
-        <p class="pricing-hero__lead" data-reveal data-reveal-delay="2">The whole desktop app is free, with no account and no limits on your own work. Pro and Team add live sharing: clients and teammates join your flow in their browser while you host.</p>
-        <p class="pricing-hero__alpha" data-reveal data-reveal-delay="2">FlowJoe is in alpha. These are the prices we plan to launch with. Paid plans aren't open yet.</p>
+        <h1 class="hero__title" data-reveal data-reveal-delay="1">Build the whole project on your desktop. <span class="accent">Share it live.</span></h1>
+        <p class="pricing-hero__lead" data-reveal data-reveal-delay="2">Organize your research, edit your media, and keep the complete project on your computer. The desktop app is free. Pro and Team let you bring people into the project with a browser link.</p>
+        <p class="pricing-hero__alpha" data-reveal data-reveal-delay="2">FlowJoe is in private alpha. These prices are planned. Paid plans and passes aren’t open yet.</p>
 
         <div class="billing" data-reveal data-reveal-delay="3">
           <div class="billing__switch" role="group" aria-label="Billing period">
@@ -96,7 +96,8 @@
         <article class="plan plan--solo" aria-labelledby="plan-solo" data-reveal>
           <div>
             <h2 class="plan__name" id="plan-solo">Solo</h2>
-            <p class="plan__for">The complete desktop workspace for your own writing, research and creative projects.</p>
+            <p class="plan__for">The complete desktop workspace for organizing your media, documents, and data, with tools for writing, research, and creative production.</p>
+            <p class="plan__audience"><span><strong>Ideal for</strong><br>Small business owners, independent professionals, contractors, developers, writers, researchers, and students.</span></p>
           </div>
           <div class="price">
             <span class="price__amount">$0</span>
@@ -106,24 +107,25 @@
           <a class="btn btn--ghost plan__cta" href="/download/">Download FlowJoe</a>
           <p class="plan__soon">Private alpha: downloading needs an alpha code.</p>
           <ul class="plan__features">
-            <li><span><strong>Your work stays on your computer.</strong> Work offline. Online AI, sharing and web browsing contact their providers only when you use them.</span></li>
-            <li><span><strong>Unlimited Workspace folders</strong> as ordinary folders on your drive</span></li>
-            <li><span><strong>Unlimited tree and canvas:</strong> nodes, branches, stacks, connections and colour tags</span></li>
-            <li><span><strong>Images, video, PDFs and audio</strong> in every node, with a built-in audio player</span></li>
-            <li><span><strong>Spreadsheets, documents and calendars</strong> inside your flows</span></li>
-            <li><span><strong>Full version history</strong> on your computer, never behind a paywall</span></li>
-            <li><span><strong>Joe, your AI collaborator,</strong> with your own OpenAI, Anthropic, Google Gemini or xAI account, or an AI command-line tool you're already signed into, such as Claude Code, Codex or Antigravity, at no markup</span></li>
-            <li><span><strong>Plugins (coming later)</strong> for custom fields and templates, with no network access</span></li>
-            <li><span><strong>Open files:</strong> keep any flow in a folder you choose as plain flow.json and ordinary media files, or export it any time</span></li>
+            <li class="plan__features-head"><span>Included in every plan</span></li>
+            <li><span><strong>Unlimited Flows, branches, nodes, and gallery slots.</strong> Give each project its own Flow and break it into branches. Every node has a visual gallery for notes, files, and references. Draw connections and find things with colour tags.</span></li>
+            <li><span><strong>Unlimited mixed-media stacks.</strong> Put images, video, audio, and PDFs in one gallery slot. Flip through takes or design versions, keep notes on each item, and listen in the built-in audio player.</span></li>
+            <li><span><strong>Built-in audio and video editing suite.</strong> Record, edit across multiple tracks, add transitions, titles, and captions, adjust colour, mix and master sound, and export finished videos. Edit images in the same Flow. Publishing to social platforms is in development.</span></li>
+            <li><span><strong>Find answers and review edits with Joe.</strong> Ask Joe to find passages in your project files and cite them, or propose changes for your review. <a href="https://docs.flowjoe.app/joe/byob">Bring Your Own Brain (BYOB)</a> with a supported local model, your own AI provider account, or a supported command-line assistant. Provider charges and limits apply, with no FlowJoe markup.</span></li>
+            <li><span><strong>Work with your documents and data.</strong> Edit spreadsheets, documents, and calendars. Keep the project budget, draft, and production schedule together in the Flow.</span></li>
+            <li><span><strong>Work offline and protect sensitive material.</strong> Password-protect a node to encrypt its saved contents. Use separate controls to hide nodes or their conversations from Joe AI. Online AI, sharing, and browsing connect when you use them.</span></li>
+            <li><span><strong>Keep open files and full version history.</strong> Create unlimited Workspace folders on your drive, with plain Flow JSON and ordinary media files. Your version history stays on your computer and is included free.</span></li>
+            <li><span><strong>Hand a project to someone else.</strong> Export a full Flow or selected branch with its media as a .fj package they can import. If the branch uses Git, pull and merge changes through Source Control.</span></li>
           </ul>
           <p class="plan__fine">No tracking. Usage statistics are planned as opt-in, off by default. Version checks contact the update service, which receives ordinary connection information such as your IP address.</p>
         </article>
 
         <article class="plan plan--pro" aria-labelledby="plan-pro" data-reveal data-reveal-delay="1">
-          <span class="plan__tag" id="pro-tag">Founding price</span>
+          <span class="plan__tag" id="pro-tag">Founding price at launch</span>
           <div>
             <h2 class="plan__name" id="plan-pro">Pro</h2>
-            <p class="plan__for">For consultants and creators who review, present and work live with clients.</p>
+            <p class="plan__for">Invite people into the same Flow you’re working in. Present the work, get feedback, and make changes together from a browser link.</p>
+            <p class="plan__audience"><span><strong>Ideal for</strong><br>Freelancers, contractors, consultants, lawyers, therapists, educators, and project leads.</span></p>
           </div>
           <div class="price">
             <span class="price__was" id="pro-was"><span class="sr-only">Regular price </span>$8</span>
@@ -133,15 +135,14 @@
           </div>
           <a class="btn btn--primary plan__cta" href="/download/">Download FlowJoe</a>
           <p class="plan__soon">Already have FlowJoe? Sign in and open <strong>Settings → Account → Try Pro free for 7 days</strong>. No card needed.</p>
-          <p class="plan__soon">Paid plans open soon.</p>
+          <p class="plan__soon"><a href="#pass-title">Project Pass</a> is the one-time option. Get 30 days of Pro sharing from $15, with no subscription or renewal.</p>
           <ul class="plan__features">
             <li class="plan__features-head">Everything in Solo, plus</li>
-            <li><span><strong>Your own sharing address,</strong> like <span class="mono">yourname.flowjoe.app</span>. Send it to clients and your flow opens in their browser, with no router or firewall setup on your side.</span></li>
-            <li><span><strong>Browser guests:</strong> you plus up to 3 guests who can edit, and unlimited viewers. Guests need no account and nothing to install.</span></li>
-            <li><span><strong>Work together live:</strong> see who is there, watch edits arrive, and choose who can edit</span></li>
-            <li><span><strong>Audio and video calls</strong> inside a shared Flow. Try calling with the one-time Pro trial, then top up with Call Packs.</span></li>
-            <li><span><strong>Present:</strong> lead clients through your flow while their view follows yours</span></li>
-            <li><span><strong>Joe for guests:</strong> guests can add files and brainstorm with Joe on the nodes you share</span></li>
+            <li><span><strong>Invite guests with a browser link.</strong> Use your own sharing address, with no router or firewall setup. Guests join free, with no account or install.</span></li>
+            <li><span><strong>Share the parts you choose.</strong> Give people view or edit access to the whole Flow or selected branches. Up to three guests can edit and add files at once, with unlimited viewers.</span></li>
+            <li><span><strong>Walk guests through the work.</strong> Guide people through your Flow while their view follows yours.</span></li>
+            <li><span><strong>Chat in a shared Flow.</strong> Use Main chat or open a conversation on a shared node. When you enable Joe for guests, they can ask about the work you’ve shared.</span></li>
+            <li><span><strong>Call, record, and keep the follow-up.</strong> Hold audio or video calls inside the Flow. After a recorded call, Joe can help turn the transcript into notes you review and file back to the project. <a href="#call-packs">Planned Call Packs</a> use a separate prepaid balance.</span></li>
           </ul>
           <p class="plan__fine">The founding price is yearly only. Regular Pro is $96 a year or $10 a month.</p>
         </article>
@@ -149,7 +150,8 @@
         <article class="plan plan--team" aria-labelledby="plan-team" data-reveal data-reveal-delay="2">
           <div>
             <h2 class="plan__name" id="plan-team">Team</h2>
-            <p class="plan__for">For studios, collectives and research groups who build together every day.</p>
+            <p class="plan__for">Give each paid teammate their own sharing address and manage all your seats together. Everyone shares their own Flows from their own computer. <a href="#team-setups">See the planned Company Workspace</a>.</p>
+            <p class="plan__audience"><span><strong>Ideal for</strong><br>Corporate departments, software teams, agencies, studios, research labs, law firms, and group practices.</span></p>
           </div>
           <div class="price">
             <span class="price__amount" id="team-amount">$15</span>
@@ -157,16 +159,17 @@
             <span class="price__detail" id="team-detail">$180 per seat billed yearly. Two seats minimum.</span>
           </div>
           <button type="button" class="btn btn--ghost plan__cta" disabled aria-disabled="true">Get Team</button>
-          <p class="plan__soon">Paid plans open soon.</p>
+          <p class="plan__soon">Teams is in development.</p>
           <ul class="plan__features">
             <li class="plan__features-head">Everything in Pro, plus</li>
-            <li><span><strong>Peer nodes:</strong> bring a teammate's branch live into your own tree, computer to computer, with no cloud storage</span></li>
-            <li><span><strong>Every seat hosts:</strong> each member gets their own sharing address and one Co-Host</span></li>
-            <li><span><strong>Audio and video calls</strong> with teammates and guests using Call Packs</span></li>
-            <li><span><strong>No editor limit</strong> for teammates and invited guests</span></li>
-            <li><span><strong>Hand over a project</strong> or merge branches when people move on</span></li>
-            <li><span><strong>Shared AI accounts</strong> with usage visible to the team</span></li>
-            <li><span><strong>Seat management</strong> in one place, and direct support</span></li>
+            <li><span><strong>Share different Flows at the same time.</strong> One teammate can take a client through a design while another shares a separate Flow with Engineering.</span></li>
+            <li><span><strong>Bring more people into the edit.</strong> Team has no plan cap on how many teammates and invited guests can edit at once. You still choose what each guest can access.</span></li>
+            <li><span><strong>One Co-Host included for each paid member.</strong> Assign someone to help present and manage guest editing in your session while you stay in control.</span></li>
+            <li><span><strong>Manage seats together.</strong> Invite teammates and reassign paid seats as people join or leave. Get direct support from FlowJoe.</span></li>
+            <li><span><strong>Share company AI access.</strong> Use company OpenAI or Anthropic accounts through the person sharing the Flow. The team can see usage, and the keys stay on that teammate’s computer.</span></li>
+          </ul>
+          <ul class="plan__features plan__features--project-chat" aria-label="Project chat">
+            <li><span><strong>A common chat, plus a room for every shared node.</strong> Give Marketing, Engineering, or client projects their own branches in one shared Flow. Keep decisions and files in node conversations that only people with access can join. Main chat brings everyone in the Flow together. Pin rooms, assign moderators, and mention @JoeAI when enabled. Reopen saved conversations on desktop. Use these rooms for the project discussions you’d otherwise have in Slack.</span></li>
           </ul>
           <p class="plan__fine" id="team-pair">The smallest team is two people: $360 a year, billed yearly. Team has no founding price.</p>
         </article>
@@ -184,8 +187,8 @@
                 <tr><th scope="row">$21</th><td>30 days of Pro sharing with a Co-Host</td></tr>
               </tbody>
             </table>
-            <p class="extra__how"><strong>No plan needed.</strong> Buy a Pass from your FlowJoe account once paid plans open.</p>
-            <p>Pay once for 30 days. A new Pass starts after your active Pass ends. Add a Co-Host to an active $15 Pass for $6 for the rest of its term.</p>
+            <p class="extra__how"><strong>No plan needed.</strong> Buy a Pass from your FlowJoe account once paid plans open. Your Pass ends automatically after 30 days, with no subscription or renewal.</p>
+            <p>A new Pass starts after your active Pass ends. Add a Co-Host to an active $15 Pass for $6 for the rest of its term.</p>
             <p>Pro or Team pauses unused Pass time. You can use it when the plan ends. New Pass purchases are unavailable while Pro or Team covers your sharing.</p>
           </div>
           <div class="extra">
@@ -211,8 +214,8 @@
                 <tr><th scope="row">$100</th><td>270 hr</td><td>1,080 hr</td></tr>
               </tbody>
             </table>
-            <p class="extra__how"><strong>One-time trial for Pro hosts.</strong> Try up to 30 minutes of video or 2 hours of audio with one guest. You can try both using the same trial balance.</p>
-            <p><strong>Guests join free.</strong> The host’s balance covers everyone in the call. With four people, your pack lasts half as long as it does with two.</p>
+            <p class="extra__how"><strong>Planned one-time call credit for Pro.</strong> Try up to 30 minutes of video or 2 hours of audio with one guest. You can try both using the same trial balance.</p>
+            <p><strong>Guests join free.</strong> Your balance covers everyone in the call. With four people, your pack lasts half as long as it does with two.</p>
           </div>
         </div>
 
@@ -221,11 +224,20 @@
 
         <div class="studio" data-reveal>
           <div class="studio__copy">
-            <h3>Studios with 20 or more people</h3>
-            <p>Volume pricing, invoicing, single sign-on and a sharing relay inside your own network are being considered for after launch. Tell us what you need.</p>
+            <h3>Studio inquiries</h3>
+            <p>For organizations with 20 or more people, or teams with specific IT requirements. We’re considering company single sign-on (SSO), a sharing relay inside your own network, invoicing, and volume pricing for after launch. Tell us what you need.</p>
           </div>
           <a class="btn btn--ghost" href="/#connect">Talk to us</a>
         </div>
+      </div>
+    </section>
+
+    <section id="team-setups" class="workspace-options" aria-labelledby="team-setups-title">
+      <div class="container">
+        <article class="extra">
+          <h2 class="extra__title" id="team-setups-title">Company Workspace · in planning</h2>
+          <p>For organizations that want one shared Flow on a company-managed computer. The plan is for employees to sign in through their browsers, work in assigned branches, and run their own meetings inside that Flow. Admins could delegate branch access and invitations. Pricing and availability haven’t been announced.</p>
+        </article>
       </div>
     </section>
 
@@ -265,8 +277,8 @@
             <p>Send a link. Guests open it in their browser, with no account and no install.</p>
           </li>
           <li class="step">
-            <h3>Host the session</h3>
-            <p>Your flow stays on your computer. Guests see it live only while you host, you decide who can edit, and you can talk it through on a call.</p>
+            <h3>Share from your computer</h3>
+            <p>Your flow stays on your computer. Guests can join while FlowJoe is open on your computer and sharing is on. You decide who can edit and can talk it through on a call.</p>
           </li>
         </ol>
       </div>
@@ -295,7 +307,7 @@
           </details>
           <details>
             <summary>Should I pick a Pass or Pro?</summary>
-            <p>A Pass suits a single project review. If you share most months, Pro costs less over a year and keeps your address open.</p>
+            <p>Choose a Pass for 30 days of sharing with a single payment and no renewal. Choose Pro if you share regularly and want to keep your address open year-round.</p>
           </details>
         </div>
       </div>
