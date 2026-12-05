@@ -26,7 +26,8 @@
     {id: "video-game-developer", added: "2026-11-22T12:45", title: "You’re a video game developer", line: "Mochi Meadow: ten sky islands, the code beside the plan, and the playtest note that made the boss lair harder.", dur: "1:34", cats: ["games", "development"], credit: "Mochi Meadow, by the FlowJoe team."},
     {id: "music-producer", added: "2026-11-30T01:40", title: "You’re a music producer", line: "Your single goes on the timeline, and the music video goes inside the picture on your wall.", dur: "1:58", cats: ["music", "design"], credit: "Poster on the Wall, by D. Votino."},
     {id: "researcher", added: "2026-11-30T21:40", title: "You’re a researcher", line: "You chase a pattern in the periodic table, and Joe helps you test it, write it up and put it where the world can check it.", dur: "1:52", cats: ["science", "writing"], credit: "The 44 Ladder, by L. Daniel Votino."},
-    {id: "podcaster", added: "2026-12-02T13:00", title: "You’re a podcaster", line: "Your guest records her own camera and mic on the other side of the world, and every track comes home whole.", dur: "1:38", cats: ["music"]}
+    {id: "podcaster", added: "2026-12-02T13:00", title: "You’re a podcaster", line: "Your guest records her own camera and mic on the other side of the world, and every track comes home whole.", dur: "1:38", cats: ["music"]},
+    {id: "upgrade-your-repository", added: "2026-12-05T06:45", title: "Upgrade your repository", line: "A FlowJoe repo holds the whole project, not just the code.", dur: "1:18", cats: ["development"]},
   ];
 
   // A film may carry `wideOnly: true` while its vertical cut is not uploaded yet: Vertical then plays the widescreen file. Remove the flag when <id>-tall.mp4 is up.
