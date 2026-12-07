@@ -28,6 +28,7 @@
     {id: "researcher", added: "2026-11-30T21:40", title: "You’re a researcher", line: "You chase a pattern in the periodic table, and Joe helps you test it, write it up and put it where the world can check it.", dur: "1:52", cats: ["science", "writing"], credit: "The 44 Ladder, by L. Daniel Votino."},
     {id: "podcaster", added: "2026-12-02T13:00", title: "You’re a podcaster", line: "Your guest records her own camera and mic on the other side of the world, and every track comes home whole.", dur: "1:38", cats: ["music"]},
     {id: "upgrade-your-repository", added: "2026-12-05T06:45", title: "Upgrade your repository", line: "A FlowJoe repo holds the whole project, not just the code.", dur: "1:18", cats: ["development"]},
+    {id: "the-repository-redefined", added: "2026-12-06T21:00", title: "The repository, redefined", line: "A solar-car team’s repository looks like any other on GitHub. Open it in FlowJoe and the whole project is there.", dur: "1:08", cats: ["development"]},
   ];
 
   // A film may carry `wideOnly: true` while its vertical cut is not uploaded yet: Vertical then plays the widescreen file. Remove the flag when <id>-tall.mp4 is up.
