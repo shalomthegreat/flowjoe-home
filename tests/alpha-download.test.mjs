@@ -4,22 +4,26 @@ import {createHash} from "node:crypto";
 import {createRequire} from "node:module";
 import {readFile} from "node:fs/promises";
 import {createAlphaDownloadHandler} from "../supabase/functions/flowjoe-alpha-download/handler.mjs";
-const hash = createHash("sha256").update("fj-alpha-12345678-90123456-78901234-56789012").digest("hex");
-const handler = createAlphaDownloadHandler({redeem: async digest => digest === hash});
+const current = "fj-alpha-7kq9m-4px2r";
+const previous = "fj-alpha-12345678-90123456-78901234-56789012";
+const hashes = [current, previous].map(code => createHash("sha256").update(code).digest("hex"));
+const handler = createAlphaDownloadHandler({redeem: async digest => hashes.includes(digest)});
 const request = (body, options = {}) => new Request("https://example.supabase.co/functions/v1/flowjoe-alpha-download", {method: "POST", headers: {Origin: "https://flowjoe.app", "Content-Type": "application/json", ...options.headers}, body: JSON.stringify(body), ...options});
 test("personal-code check rejects wrong and missing codes without authorizing", async () => {
-  for (const code of ["wrong", "", null, "sample-access", "fj-alpha-aaaaaaaa-bbbbbbbb-cccccccc-dddddddd"]) {
+  for (const code of ["wrong", "", null, "sample-access", "fj-alpha-aaaaa-bbbbb", "fj-alpha-aaaaaaaa-bbbbbbbb-cccccccc-dddddddd"]) {
     const r = await handler(request({code}));
     assert.notEqual(r.status, 200);
     assert.notEqual((await r.json()).ok, true);
   }
 });
 test("personal-code check accepts the configured code with surrounding spaces and letter case", async () => {
-  const r = await handler(request({code: "  FJ-ALPHA-12345678-90123456-78901234-56789012  "}));
-  assert.equal(r.status, 200);
-  assert.deepEqual(await r.json(), {ok: true});
-  assert.equal(r.headers.get("Cache-Control"), "no-store");
-  assert.equal(r.headers.get("Access-Control-Allow-Origin"), "https://flowjoe.app");
+  for (const code of [current, previous]) {
+    const r = await handler(request({code: "  " + code.toUpperCase() + "  "}));
+    assert.equal(r.status, 200);
+    assert.deepEqual(await r.json(), {ok: true});
+    assert.equal(r.headers.get("Cache-Control"), "no-store");
+    assert.equal(r.headers.get("Access-Control-Allow-Origin"), "https://flowjoe.app");
+  }
 });
 test("personal-code check stays unavailable when the invite verifier is unavailable", async () => {
   for (const redeem of [undefined, async () => { throw Error("outage"); }, async () => null]) {

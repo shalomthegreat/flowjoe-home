@@ -7,7 +7,7 @@ test.beforeEach(async ({page}) => {
 });
 async function setup(page, mode = "normal") {
   const {createAlphaDownloadHandler} = await import("../supabase/functions/flowjoe-alpha-download/handler.mjs");
-  const handler = createAlphaDownloadHandler({redeem: async digest => digest === createHash("sha256").update("fj-alpha-12345678-90123456-78901234-56789012").digest("hex")});
+  const handler = createAlphaDownloadHandler({redeem: async digest => digest === createHash("sha256").update("fj-alpha-7kq9m-4px2r").digest("hex")});
   const downloads = [];
   await page.route("https://files.flowjoe.app/releases.json", (route) => route.abort());
   await page.route("https://files.flowjoe.app/releases/**", async (route) => {
@@ -49,7 +49,7 @@ test("wrong code cannot start a download and corrected code downloads the exact 
   await page.getByRole("button", {name: "Download FlowJoe"}).click();
   await expect(page.getByRole("status")).toContainText("isn’t valid");
   expect(downloads).toEqual([]);
-  await page.getByLabel("Alpha code", {exact: true}).fill("FJ-ALPHA-12345678-90123456-78901234-56789012");
+  await page.getByLabel("Alpha code", {exact: true}).fill("FJ-ALPHA-7KQ9M-4PX2R");
   const started = page.waitForEvent("download");
   await page.getByRole("button", {name: "Download FlowJoe"}).click();
   const file = await started;
@@ -61,7 +61,7 @@ for (const mode of ["offline", "unavailable", "invalid-response"])
   test(mode + " code checks keep downloads blocked and allow retry", async ({page}) => {
     const downloads = await setup(page, mode);
     await page.locator("#win a[data-download-url]").click();
-    await page.getByLabel("Alpha code", {exact: true}).fill("fj-alpha-12345678-90123456-78901234-56789012");
+    await page.getByLabel("Alpha code", {exact: true}).fill("fj-alpha-7kq9m-4px2r");
     await page.getByRole("button", {name: "Download FlowJoe"}).click();
     await expect(page.getByRole("status")).toContainText("couldn’t check");
     await expect(page.getByRole("button", {name: "Download FlowJoe"})).toBeEnabled();
@@ -79,7 +79,7 @@ test("closing a pending check cancels it and does not download after approval ar
   });
   const opener = page.locator("#win a[data-download-url]");
   await opener.click();
-  await page.getByLabel("Alpha code", {exact: true}).fill("fj-alpha-12345678-90123456-78901234-56789012");
+  await page.getByLabel("Alpha code", {exact: true}).fill("fj-alpha-7kq9m-4px2r");
   await page.getByRole("button", {name: "Download FlowJoe"}).click();
   await pending;
   await page.keyboard.press("Escape");
