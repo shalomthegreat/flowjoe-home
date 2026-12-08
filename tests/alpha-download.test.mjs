@@ -5,8 +5,9 @@ import {createRequire} from "node:module";
 import {readFile} from "node:fs/promises";
 import {createAlphaDownloadHandler} from "../supabase/functions/flowjoe-alpha-download/handler.mjs";
 const current = "fj-alpha-7kq9m-4px2r";
+const beta = "fj-beta-7kq9m-4px2r";
 const previous = "fj-alpha-12345678-90123456-78901234-56789012";
-const hashes = [current, previous].map(code => createHash("sha256").update(code).digest("hex"));
+const hashes = [current, previous, beta].map(code => createHash("sha256").update(code).digest("hex"));
 const handler = createAlphaDownloadHandler({redeem: async digest => hashes.includes(digest)});
 const request = (body, options = {}) => new Request("https://example.supabase.co/functions/v1/flowjoe-alpha-download", {method: "POST", headers: {Origin: "https://flowjoe.app", "Content-Type": "application/json", ...options.headers}, body: JSON.stringify(body), ...options});
 test("personal-code check rejects wrong and missing codes without authorizing", async () => {
@@ -17,13 +18,23 @@ test("personal-code check rejects wrong and missing codes without authorizing", 
   }
 });
 test("personal-code check accepts the configured code with surrounding spaces and letter case", async () => {
-  for (const code of [current, previous]) {
+  for (const code of [current, previous, beta]) {
     const r = await handler(request({code: "  " + code.toUpperCase() + "  "}));
     assert.equal(r.status, 200);
     assert.deepEqual(await r.json(), {ok: true});
     assert.equal(r.headers.get("Cache-Control"), "no-store");
     assert.equal(r.headers.get("Access-Control-Allow-Origin"), "https://flowjoe.app");
   }
+});
+test("personal-code check refuses removed invites and malformed labels", async () => {
+  const handled = [];
+  const check = createAlphaDownloadHandler({redeem: async (digest) => { handled.push(digest); return false; }});
+  assert.equal((await check(request({code: beta}))).status, 403);
+  assert.deepEqual(handled, [createHash("sha256").update(beta).digest("hex")]);
+  for (const code of ["fj-b3ta-7kq9m-4px2r", "fj-b-7kq9m-4px2r", "fj-thirteenchars-7kq9m-4px2r", "fj-beta-12345678-90123456-78901234-56789012"]) {
+    assert.equal((await check(request({code}))).status, 403);
+  }
+  assert.equal(handled.length, 1);
 });
 test("personal-code check stays unavailable when the invite verifier is unavailable", async () => {
   for (const redeem of [undefined, async () => { throw Error("outage"); }, async () => null]) {

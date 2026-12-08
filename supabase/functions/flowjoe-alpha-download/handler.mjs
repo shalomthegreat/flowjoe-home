@@ -24,7 +24,7 @@ export function createAlphaDownloadHandler({redeem} = {}) {
     }
     if (typeof body?.code !== "string" || body.code.length > 128) return reply(400, {error: "invalid_request"});
     const code = body.code.trim().toLowerCase();
-    if (!/^fj-alpha-(?:[2-9a-hj-np-z]{5}-[2-9a-hj-np-z]{5}|(?:[a-f0-9]{8}-){3}[a-f0-9]{8})$/.test(code)) return reply(403, {error:"invalid_code"});
+    if (!/^fj-(?:[a-z]{2,12}-[2-9a-hj-np-z]{5}-[2-9a-hj-np-z]{5}|alpha-(?:[a-f0-9]{8}-){3}[a-f0-9]{8})$/.test(code)) return reply(403, {error:"invalid_code"});
     const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", encoder.encode(code)));
     const supplied = Array.from(digest, (b) => b.toString(16).padStart(2, "0")).join("");
     try {
