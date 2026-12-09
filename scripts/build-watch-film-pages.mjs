@@ -26,7 +26,8 @@ const template = fs.readFileSync(path.join(root, "watch/index.html"), "utf8");
 function page(film) {
   const url = `https://flowjoe.app/watch/${film.id}/`;
   const title = esc(`${film.title} — a FlowJoe short film`);
-  const line = esc(film.line);
+  // Same description as js/watch.js describe(): the line, then the running time.
+  const line = esc(`${film.line} Running time ${film.dur}.`);
   const image = `${MEDIA}${film.id}-wide.jpg?v=${VERSION}`;
   let html = template;
   const set = (re, to) => {

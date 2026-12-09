@@ -29,8 +29,11 @@
     {id: "podcaster", added: "2026-12-02T13:00", title: "You’re a podcaster", line: "Your guest records her own camera and mic on the other side of the world, and every track comes home whole.", dur: "1:38", cats: ["music"]},
     {id: "upgrade-your-repository", added: "2026-12-05T06:45", title: "Upgrade your repository", line: "A FlowJoe repo holds the whole project, not just the code.", dur: "1:18", cats: ["development"]},
     {id: "the-repository-redefined", added: "2026-12-06T21:00", title: "The repository, redefined", line: "A solar-car team’s repository looks like any other on GitHub. Open it in FlowJoe and the whole project is there.", dur: "1:08", cats: ["development"]},
+    {id: "what-is-flowjoe", added: "2026-12-09T07:00", title: "What is FlowJoe?", line: "Our answer to Y Combinator’s question, “What is your company going to make?”: what FlowJoe is, how it works and how we use it. (extended version)", dur: "6:42", cats: ["development", "teams", "music"], wideOnly: true},
   ];
 
+  // A film's description is its line followed by its running time (scripts/build-watch-film-pages.mjs writes the same text into each film page).
+  const describe = (film) => `${film.line} Running time ${film.dur}.`;
   // A film may carry `wideOnly: true` while its vertical cut is not uploaded yet: Vertical then plays the widescreen file. Remove the flag when <id>-tall.mp4 is up.
   const url = (film, shape, ext) => `${MEDIA}${film.id}-${ext === "mp4" && film.wideOnly ? "wide" : shape}.${ext}?v=${VERSION}`;
   const player = document.getElementById("player");
@@ -127,7 +130,7 @@
     name.textContent = film.title;
     const story = document.createElement("span");
     story.className = "w-line";
-    story.textContent = film.line;
+    story.textContent = describe(film);
     tile.append(thumb, name, story);
     grid.append(tile);
   }
@@ -154,7 +157,7 @@
     }
     title.textContent = film.title;
     document.getElementById("film-now").textContent = film.title;
-    line.textContent = film.line;
+    line.textContent = describe(film);
     meta.textContent = `${film.dur} · ${shape === "wide" ? "Widescreen" : "Vertical"}`;
     credit.hidden = !film.credit;
     credit.textContent = film.credit || "";
