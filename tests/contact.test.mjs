@@ -14,12 +14,6 @@ test("sends to support with replies going to the visitor", async () => {
   assert.equal(sent[0].reply_to, "ana@example.com");
   assert.match(sent[0].html, /&lt;b&gt;/);
 });
-test("messages for Shalom and Daniel reach support with the name in the subject", async () => {
-  const {sent, handle} = setup();
-  for (const topic of ["shalom", "daniel"]) assert.equal((await handle(post({...good, topic}))).status, 200);
-  assert.deepEqual(sent.map((mail) => mail.to[0]), ["support@flowjoe.app", "support@flowjoe.app"]);
-  assert.deepEqual(sent.map((mail) => mail.subject), ["For Shalom: website message from ana@example.com", "For Daniel: website message from ana@example.com"]);
-});
 test("refuses other sites and bad input without sending", async () => {
   const {sent, handle} = setup();
   assert.equal((await handle(post(good, "https://other.example"))).status, 403);

@@ -1,4 +1,4 @@
-// One contact form for the whole site. Anything with data-contact="alpha|partnership|shalom|daniel|general" opens it,
+// One contact form for the whole site. Anything with data-contact="alpha|partnership|general" opens it,
 // and so does an address ending in #contact. Messages go to support through the flowjoe-contact function.
 (function () {
   "use strict";
@@ -6,8 +6,6 @@
   const TOPICS = {
     alpha: {title: "Ask for an alpha code.", intro: "Tell us a little about what you’d like to use FlowJoe for."},
     partnership: {title: "Talk to us.", intro: "Tell us what you have in mind and who you’re helping."},
-    shalom: {title: "Message Shalom.", intro: "Ask a question or tell Shalom what’s on your mind."},
-    daniel: {title: "Message Daniel.", intro: "Ask a question or tell Daniel what’s on your mind."},
     general: {title: "Send us a message.", intro: "Ask a question or tell us what’s on your mind."}
   };
   document.body.insertAdjacentHTML("beforeend", `<dialog class="alpha-dialog contact-dialog" id="contact-dialog" aria-labelledby="contact-title" aria-describedby="contact-intro">
@@ -72,7 +70,7 @@
       title.focus();
     } catch (_) {
       // The typed message stays in the form, so nothing has to be written again.
-      status.textContent = "We couldn’t send your message. Please try again, or write to support@flowjoe.app.";
+      status.textContent = "We couldn’t send your message. Please try again in a few minutes.";
     } finally {
       clearTimeout(timeout);
       attempt = null;

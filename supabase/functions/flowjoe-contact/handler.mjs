@@ -3,7 +3,7 @@
 const ORIGIN = "https://flowjoe.app";
 const SUPPORT = "support@flowjoe.app";
 const SENDER = "FlowJoe <noreply@flowjoe.app>";
-const SUBJECTS = {alpha: "Alpha code request", partnership: "Partnership enquiry", shalom: "For Shalom: website message", daniel: "For Daniel: website message", general: "Website message"};
+const SUBJECTS = {alpha: "Alpha code request", partnership: "Partnership enquiry", general: "Website message"};
 const EMAIL = /^[^\s@<>",;]+@[^\s@<>",;]+\.[^\s@<>",;]+$/;
 const esc = (value) => value.replace(/[&<>"']/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"})[c]);
 
