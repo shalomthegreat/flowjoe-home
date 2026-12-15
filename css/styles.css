@@ -1980,6 +1980,7 @@ h1, h2, h3 { color: var(--text-100); line-height: 1.08; font-weight: 600; }
 .footer__copyright a {
   text-decoration: underline;
 }
+.footer__legal { color: var(--text-300); display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 12px; }
 .footer__copyright a:hover {
   color: var(--text-200);
 }
