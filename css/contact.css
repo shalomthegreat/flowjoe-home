@@ -1,0 +1,10 @@
+/* Contact form window. Shares the alpha code window's panel, field and motion styles (alpha-download.css). */
+.contact-link { padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: inherit; text-decoration: underline; text-underline-offset: 0.2em; }
+.alpha-help .contact-link { color: var(--amber-300); }
+.contact-dialog form { display: grid; gap: 18px; }
+.contact-dialog input, .contact-dialog textarea { font-family: var(--font-sans); }
+.contact-dialog textarea { display: block; width: 100%; min-height: 140px; padding: 14px 16px; border: 1px solid var(--glass-border-strong); border-radius: var(--radius-sm); background: var(--bg-800); color: var(--text-100); font-size: 16px; line-height: 1.5; resize: vertical; }
+.contact-dialog textarea:focus { outline: 2px solid var(--amber-400); outline-offset: 2px; }
+.contact-dialog .btn, .contact-dialog .alpha-status { margin-top: 0; }
+.contact-dialog__trap { position: absolute; left: -9999px; }
+.contact-dialog [hidden] { display: none; }

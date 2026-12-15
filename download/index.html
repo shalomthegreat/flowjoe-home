@@ -41,6 +41,7 @@
   <link rel="stylesheet" href="/css/styles.css" />
   <link rel="stylesheet" href="/css/download.css" />
   <link rel="stylesheet" href="/css/alpha-download.css" />
+  <link rel="stylesheet" href="/css/contact.css" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -85,7 +86,7 @@
             <a class="btn btn--primary" id="primary" href="#mac">Download for Mac &darr;</a>
             <a class="btn btn--ghost" id="secondary" href="#all">Other systems</a>
           </div>
-          <p class="hero__note hero__alpha">Private alpha: downloading needs an alpha code. Ask <a href="mailto:support@flowjoe.app">support@flowjoe.app</a> for one.</p>
+          <p class="hero__note hero__alpha">Private alpha: downloading needs an alpha code. Ask <button type="button" class="contact-link" data-contact="alpha">support@flowjoe.app</button> for one.</p>
           <p class="hero__promise">No account needed. No tracking. Your work stays on your computer.</p>
           <p class="hero__note" id="primary-meta"><!--r:primary-meta-->For Apple Silicon Macs · 378 MB · Intel Macs: see below<!--/r:primary-meta--></p>
           <p class="hero__note"><!--r:whatsnew--><a class="dl-whatsnew" id="whatsnew" href="/docs/#changelog#0-9-86-alpha">What’s new in 0.9.86 →</a><!--/r:whatsnew--></p>
@@ -243,6 +244,7 @@
           <a href="/#local-first">Local-First</a>
           <a class="is-disabled" aria-disabled="true" tabindex="-1">Developer API</a>
           <a href="/docs/#joe/byob">AI Models</a>
+          <a href="/partners/">Partners</a>
         </div>
 
         <!-- Col 3 -->
@@ -342,10 +344,11 @@ releasesReady.then(async () => { const os = guess(); show(os === "mac" && (await
    <p class="alpha-status" id="alpha-status" role="status" aria-live="polite"></p>
    <button class="btn btn--primary" type="submit">Download FlowJoe ↓</button>
   </form>
-  <p class="alpha-help">Don’t have a code?<br><a href="mailto:support@flowjoe.app?subject=FlowJoe%20alpha%20access">Contact support to get one →</a></p>
+  <p class="alpha-help">Don’t have a code?<br><button type="button" class="contact-link" data-contact="alpha">Contact support to get one →</button></p>
 </dialog>
-  <noscript><p class="container dl-note">JavaScript is needed to check your alpha code. Contact <a href="mailto:support@flowjoe.app">support@flowjoe.app</a> for help downloading FlowJoe.</p></noscript>
+  <noscript><p class="container dl-note">JavaScript is needed to check your alpha code. Contact support@flowjoe.app for help downloading FlowJoe.</p></noscript>
   <script src="/js/alpha-download.js"></script>
+  <script src="/js/contact.js"></script>
   <script src="/js/main.js"></script>
 </body>
 </html>

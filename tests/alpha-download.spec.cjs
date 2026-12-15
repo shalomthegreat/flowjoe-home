@@ -98,8 +98,11 @@ test("phone layout preserves support contact, trapped focus, reduced motion and 
   await setup(page);
   await page.locator("#linux a[data-download-url]").first().click();
   const dialog = page.getByRole("dialog");
-  const support = dialog.getByRole("link", {name: "Contact support to get one"});
-  await expect(support).toHaveAttribute("href", /^mailto:support@flowjoe.app/);
+  const support = dialog.getByRole("button", {name: "Contact support to get one"});
+  await support.click();
+  await expect(page.getByRole("dialog", {name: "Ask for an alpha code."})).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(support).toBeFocused();
   const box = await dialog.boundingBox();
   expect(box.x).toBeGreaterThanOrEqual(0);
   expect(box.x + box.width).toBeLessThanOrEqual(390);

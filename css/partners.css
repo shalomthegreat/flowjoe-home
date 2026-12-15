@@ -1,0 +1,49 @@
+/* ==========================================================================
+   Partners page — built on tokens.css and the shared hero, section and button styles
+   ========================================================================== */
+
+/* One step under the home headline, so "Earn commissions." holds one line and the button stays on screen. */
+.partners-hero .hero__title { font-size: clamp(2.5rem, 1.5rem + 2.8vw, 3.75rem); }
+.partners-hero .accent { display: inline-block; }
+
+/* ---- The pitch, beside one link reaching four places ---- */
+.partners-pitch { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: var(--gap-grid-lg); align-items: center; }
+.partners-pitch__lead { color: var(--text-100); font-family: var(--font-serif); font-size: clamp(1.35rem, 1.1rem + 1vw, 1.8rem); line-height: 1.4; text-wrap: pretty; }
+.partners-pitch__more { margin-top: 24px; color: var(--text-300); text-wrap: pretty; }
+
+.spread { position: relative; }
+.spread ul { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(40px, 5vw, 64px) clamp(16px, 4vw, 56px); padding: 0; list-style: none; }
+.spread__lines { position: absolute; inset: 0; width: 100%; height: 100%; }
+.spread__lines path { stroke: var(--amber-400); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.spread__card { padding: clamp(12px, 1.6vw, 20px); border: 1px solid var(--glass-border-strong); border-radius: var(--radius); background: var(--bg-600); box-shadow: var(--shadow-panel); }
+.spread__card svg { width: 100%; }
+.spread__card span { display: block; margin-top: 16px; color: var(--text-100); font-size: 0.9rem; font-weight: 500; line-height: 1.35; }
+.spread__link { position: absolute; top: 50%; left: 50%; display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; background: var(--amber-400); box-shadow: 0 0 0 6px var(--bg-800), 0 0 44px var(--amber-glow); color: #1a0d02; font-size: 0.95rem; font-weight: 600; white-space: nowrap; translate: -50% -50%; }
+.spread__link svg { width: 16px; height: 16px; }
+.spread .art { fill: var(--cyan-glow); }
+.spread .play, .spread .wave { fill: var(--cyan-300); }
+.spread .glyph { stroke: var(--cyan-300); stroke-width: 2; stroke-linecap: round; }
+.spread .tile, .spread .bar { fill: var(--glass-border-strong); }
+.spread .tile { opacity: 0.45; }
+.spread .bar--strong { fill: var(--text-400); }
+.spread .dotmark { fill: var(--text-400); }
+.spread .bubble { fill: var(--cyan-glow); }
+.spread .link, .spread .linkdot { fill: var(--amber-400); }
+
+/* ---- Two ways to partner ---- */
+.partners-way { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 16px var(--gap-grid-lg); }
+.partners-way + .partners-way { margin-top: clamp(40px, 5vw, 64px); padding-top: clamp(40px, 5vw, 64px); border-top: 1px solid var(--glass-border-strong); }
+.partners-way h2 { font-family: var(--font-serif); font-size: var(--fs-h2); font-weight: 400; letter-spacing: -0.01em; }
+.partners-way p { max-width: 58ch; font-size: 1.08rem; text-wrap: pretty; }
+.partners-way p + * { margin-top: 26px; }
+.partners-way__actions { display: flex; flex-wrap: wrap; gap: 14px; }
+.partners-way .btn--ghost { border-color: var(--text-300); }
+.partners-way .btn--ghost:hover { border-color: var(--text-100); }
+
+@media (max-width: 940px) {
+  .partners-pitch, .partners-way { grid-template-columns: minmax(0, 1fr); }
+  .spread { max-width: 560px; }
+}
+@media (max-width: 600px) {
+  .spread ul { row-gap: 84px; }
+}

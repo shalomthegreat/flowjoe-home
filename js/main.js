@@ -364,7 +364,8 @@
     modalBackdrop.addEventListener("click", closeModal);
 
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && modal.classList.contains("is-open")) {
+      // A window open on top of this one (the contact form) takes Escape first.
+      if (e.key === "Escape" && modal.classList.contains("is-open") && !document.querySelector("dialog[open]")) {
         closeModal();
       }
     });

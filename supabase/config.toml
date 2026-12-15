@@ -1,3 +1,7 @@
 # This function checks the prelaunch shared code itself; it never uses account JWTs.
 [functions.flowjoe-alpha-download]
 verify_jwt = false
+
+# Public website contact form; there is no signed-in visitor to check.
+[functions.flowjoe-contact]
+verify_jwt = false

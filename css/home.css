@@ -34,7 +34,7 @@
 /* Final call to action */
 .get__box { text-align: center; max-width: 760px; }
 .get__box .section-lead { margin-inline: auto; }
-.get__box .section-lead a, .get__team a { color: var(--amber-300); }
+.get__box .section-lead .contact-link, .get__team a { color: var(--amber-300); }
 .get__buttons { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 8px; }
 .get__team { margin-top: 28px; font-size: 0.9rem; color: var(--text-400); }
 
