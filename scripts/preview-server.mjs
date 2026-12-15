@@ -8,7 +8,9 @@ import {createContactHandler} from "../supabase/functions/flowjoe-contact/handle
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const port = Number(process.argv[2] || 8782);
 const TYPES = {".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".jpg": "image/jpeg", ".png": "image/png", ".webp": "image/webp", ".ico": "image/x-icon", ".json": "application/json"};
-const contact = createContactHandler({accountId: "preview", token: "preview", fetchImpl: async () => Response.json({success: true, result: {queued: ["support@flowjoe.app"]}})});
+// Cloudflare's public always-pass test key stands in for the spam check, and the limits are not counted.
+const answers = async (url) => Response.json(url.includes("siteverify") ? {success: true, hostname: "flowjoe.app"} : url.includes("/rpc/") ? true : {success: true, result: {queued: ["support@flowjoe.app"]}});
+const contact = createContactHandler({accountId: "preview", token: "preview", turnstileSecret: "preview", databaseUrl: "http://preview", databaseKey: "preview", fetchImpl: answers});
 http
   .createServer(async (req, res) => {
     try {
@@ -27,7 +29,7 @@ http
         file = path.join(file, "index.html");
       }
       let body = fs.readFileSync(file);
-      if (pathname === "/js/contact.js") body = body.toString().replace(/https:[^"]+\/flowjoe-contact/, "/preview-contact");
+      if (pathname === "/js/contact.js") body = body.toString().replace(/https:[^"]+\/flowjoe-contact/, "/preview-contact").replace(/const CHECK_KEY = "[^"]+"/, 'const CHECK_KEY = "1x00000000000000000000AA"');
       res.writeHead(200, {"Content-Type": TYPES[path.extname(file)] || "application/octet-stream", "Cache-Control": "no-store"});
       res.end(body);
     } catch {

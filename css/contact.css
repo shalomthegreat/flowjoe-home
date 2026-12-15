@@ -6,5 +6,6 @@
 .contact-dialog textarea { display: block; width: 100%; min-height: 140px; padding: 14px 16px; border: 1px solid var(--glass-border-strong); border-radius: var(--radius-sm); background: var(--bg-800); color: var(--text-100); font-size: 16px; line-height: 1.5; resize: vertical; }
 .contact-dialog textarea:focus { outline: 2px solid var(--amber-400); outline-offset: 2px; }
 .contact-dialog .btn, .contact-dialog .alpha-status { margin-top: 0; }
+.contact-dialog__check:empty { display: none; }
 .contact-dialog__trap { position: absolute; left: -9999px; }
 .contact-dialog [hidden] { display: none; }
