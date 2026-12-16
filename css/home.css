@@ -81,3 +81,28 @@
 .chaos-icon .gl { width: 20px; height: 20px; }
 .ai-feat__title .icon, .seatbelt-title .icon { color: var(--amber-300); display: inline-flex; }
 .funnel-badge .icon { color: var(--cyan-300); display: inline-flex; }
+
+/* Hand it to a builder */
+.builders__header { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 16px clamp(32px, 5vw, 64px); align-items: end; }
+.builders__header .accent-amber { white-space: nowrap; }
+.builders__figure { margin: clamp(28px, 4vw, 48px) 0 0; }
+.builders__figure figcaption { margin-top: 18px; color: var(--text-300); font-size: 0.95rem; line-height: 1.5; text-wrap: pretty; }
+.builders__stage { position: relative; padding: 0 clamp(64px, 17vw, 200px) clamp(28px, 4vw, 48px) 0; }
+.builders__node { display: block; width: 100%; height: auto; border: 1px solid var(--glass-border-strong); border-radius: var(--radius-lg); box-shadow: var(--shadow-float); }
+.builders__phone { position: absolute; right: 0; bottom: 0; width: clamp(104px, 20vw, 236px); padding: clamp(4px, 0.7vw, 8px); border: 1px solid var(--glass-border-strong); border-radius: clamp(18px, 3vw, 36px); background: var(--bg-900); box-shadow: var(--shadow-float); }
+.builders__phone img { display: block; width: 100%; height: auto; border-radius: clamp(14px, 2.4vw, 28px); }
+.builders__ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px clamp(24px, 4vw, 48px); margin-top: clamp(32px, 4vw, 48px); }
+.builders__ways > div { padding-top: 18px; border-top: 1px solid var(--glass-border-strong); }
+.builders__ways h3 { margin-bottom: 8px; color: var(--text-100); font-size: 1.08rem; font-weight: 600; }
+.builders__ways p { color: var(--text-300); line-height: 1.55; text-wrap: pretty; }
+
+/* Partner program, one quiet line above the footer */
+.partner-strip { padding-block: 28px; border-top: 1px solid var(--glass-border); }
+.partner-strip__row { display: flex; flex-wrap: wrap; gap: 10px 32px; justify-content: space-between; align-items: center; }
+.partner-strip p { color: var(--text-300); }
+.partner-strip strong { color: var(--text-100); font-weight: 600; }
+.partner-strip a { color: var(--amber-300); }
+.partner-strip a:hover { color: var(--amber-400); }
+
+@media (max-width: 960px) { .builders__header { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) { .builders__ways { grid-template-columns: minmax(0, 1fr); } }

@@ -2,9 +2,9 @@
    Partners page — built on tokens.css and the shared hero, section and button styles
    ========================================================================== */
 
-/* One step under the home headline, so "Earn commissions." holds one line and the button stays on screen. */
+/* One step under the home headline, so the two rates hold one line and the button stays on screen. */
 .partners-hero .hero__title { font-size: clamp(2.5rem, 1.5rem + 2.8vw, 3.75rem); }
-.partners-hero .accent { display: inline-block; }
+.partners-hero .accent { display: inline-block; padding-bottom: 0.12em; text-wrap: balance; }
 
 /* Says the program isn't open yet. Same look as the note on Pricing. */
 .partners-note { display: inline-block; padding: 8px 16px; border: 1px solid var(--glass-border-strong); border-radius: 999px; background: var(--glass); color: var(--cyan-300); font-size: 0.9rem; }
@@ -52,3 +52,15 @@
 @media (max-width: 600px) {
   .spread ul { row-gap: 84px; }
 }
+
+/* ---- Hero: what one referral earns ---- */
+.earn { margin: 0; padding: clamp(24px, 3vw, 40px); border: 1px solid var(--glass-border-strong); border-radius: var(--radius-lg); background: var(--bg-600); box-shadow: var(--shadow-float); }
+.earn figcaption { color: var(--text-200); font-weight: 500; }
+.earn dl { margin: 20px 0 0; }
+.earn dl > div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-block: 16px; border-top: 1px solid var(--glass-border-strong); }
+.earn dt { color: var(--text-200); }
+.earn dt span { display: block; margin-top: 2px; color: var(--text-300); font-size: 0.95rem; }
+.earn dd { margin: 0; color: var(--text-100); font-family: var(--font-serif); font-size: 1.6rem; font-variant-numeric: tabular-nums; line-height: 1; }
+.earn__row--first dd { color: var(--amber-400); font-size: clamp(2.5rem, 4.5vw, 3.75rem); }
+.earn__row--first dt span { color: var(--amber-300); }
+.earn p { margin-top: 12px; color: var(--text-300); font-size: 0.88rem; line-height: 1.5; }
