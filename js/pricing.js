@@ -6,10 +6,10 @@
       proAmount: "$6",
       proUnit: "/ month",
       proDetail: "$72 billed yearly. Founding price for the first 30 days after launch or the first 1,000 subscribers, whichever comes first, then yours to keep for as long as you have your account.",
-      teamAmount: "$15",
+      teamAmount: "$12",
       teamUnit: "/ seat / month",
-      teamDetail: "$180 per seat billed yearly. Two seats minimum.",
-      teamPair: "The smallest team is two people: $360 a year, billed yearly. Team has no founding price.",
+      teamDetail: "$144 per seat billed yearly. Two seats minimum.",
+      teamPair: "The smallest team is two people: $288 a year, billed yearly. Team has no founding price.",
       note: "Pro is $72 a year for founding members",
     },
     monthly: {
@@ -17,11 +17,11 @@
       proAmount: "$10",
       proUnit: "/ month",
       proDetail: "The founding price is yearly only.",
-      teamAmount: "$18",
+      teamAmount: "$15",
       teamUnit: "/ seat / month",
       teamDetail: "Two seats minimum.",
-      teamPair: "The smallest team is two people: $36 a month, billed monthly. Team has no founding price.",
-      note: "Yearly saves 20% on Pro and about 17% on Team",
+      teamPair: "The smallest team is two people: $30 a month, billed monthly. Team has no founding price.",
+      note: "Yearly saves 20% on Pro and Team",
     },
   };
   function set(id, text) {
