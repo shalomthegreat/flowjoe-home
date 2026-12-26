@@ -15,6 +15,7 @@ if (!released && PAPERS.some((p) => p.release)) throw Error("Release all three p
 for (const p of PAPERS) {
   if (released && !(/^10\.\d+\/\S+$/.test(p.release.doi) && p.release.version && /^\d{4}-\d\d-\d\d$/.test(p.release.date))) throw Error(`${p.slug}: release needs doi, version and date`);
   const m = md(p.source + ".md");
+  if (!released) p.reservedDoi = need(m.match(/^Reserved DOI (10\.5281\/zenodo\.\d+)\s*$/m)?.[1], p.slug + " reserved DOI");
   p.title = m.match(/^# (.+)$/m)[1]; p.sub = m.match(/^\*(.+)\*$/m)[1];
   p.abstract = need(m.match(/## Abstract\s+([\s\S]+?)\n\s*\n/), "abstract")[1].trim();
   p.keywords = need(m.match(/\*\*Keywords\*\*\s+(.+)/), "keywords")[1].trim();
@@ -67,7 +68,8 @@ ${released ? '  <script src="/js/research.js"></script>\n' : ""}</body>
 </html>
 `;
 const day = (d) => new Date(d + "T00:00:00Z").toLocaleDateString("en-US", {year: "numeric", month: "long", day: "numeric", timeZone: "UTC"});
-// A reservation has no public record. Show the record only in a released build.
+// The manuscript supplies the reservation. Only published records have public links.
+const reservation = (p) => released ? "" : `<p class="r-status">Reserved DOI (Zenodo) &nbsp;${esc(p.reservedDoi)}</p>`;
 const zenodo = (p) => {
   const id = p.release?.doi.match(/^10\.5281\/zenodo\.(\d+)$/)?.[1];
   return id ? `https://zenodo.org/records/${id}` : "";
@@ -77,11 +79,14 @@ const threadNav = (cur) => `<nav class="r-thread${cur ? " r-thread--small" : ""}
 
 /* Landing */
 const L = md("RESEARCH_PAGE_DRAFT.md"), parts = L.split(/^## /m), intro = blocks(parts[0]);
-const question = intro.find((b) => b.startsWith("> ")).slice(2), after = intro.slice(3).filter((b) => !b.startsWith("> "));
+const definition = need(intro.find((b) => b.startsWith("**Project intelligence**")), "project intelligence definition");
+const questions = intro.filter((b) => b.startsWith("> ")).map((b) => b.slice(2));
+need(questions.length === 2, "research question or human comprehension question");
+const after = intro.slice(3).filter((b) => b !== definition && !b.startsWith("> "));
 const part = (h) => { const s = need(parts.find((x) => x.startsWith(h)), h); return blocks(s.slice(s.indexOf("\n"))); };
 const landFig = {I: F.saturdayMemory, II: F.saturdayTeam, III: F.saturdayCopy};
 const rows = PAPERS.map((p) => { const b = part(`${p.n}. ${p.theme}`), text = b.slice(2, -1), link = b.at(-1);
-  return `<article class="r-row" id="${p.slug}"><div class="r-row__text"><h2><span>${p.n}</span> ${p.headline}</h2><p class="r-tag">${p.theme} · ${inl(b[0]).replace(/<\/?em>/g, "")}</p><h3><a href="/research/${p.slug}/">${p.title}</a></h3>${text.map(html).join("")}<p class="r-go">${inl(link)}${zenodo(p) ? ` &middot; <a href="${zenodo(p)}" aria-label="View on Zenodo — Paper ${p.n}">View on Zenodo</a>` : ""}</p></div>${landFig[p.n]}</article>`; }).join("");
+  return `<article class="r-row" id="${p.slug}"><div class="r-row__text"><h2><span>${p.n}</span> ${p.theme}</h2><p class="r-tag">${esc(p.tagline)}</p><h3><a href="/research/${p.slug}/">${p.title}</a></h3>${reservation(p)}${text.map(html).join("")}<p class="r-go">${inl(link)}${zenodo(p) ? ` &middot; <a href="${zenodo(p)}" aria-label="View on Zenodo — Paper ${p.n}">View on Zenodo</a>` : ""}</p></div>${landFig[p.n]}</article>`; }).join("");
 const list = (h) => { const b = part(h), out = [], links = [];
   for (const x of b) x.startsWith("[") ? links.push(...x.split("\n").map((l) => `<li>${inl(l.trim())}</li>`)) : out.push(html(x));
   return {text: out, links: `<ul class="r-files">${links.join("")}</ul>`}; };
@@ -92,8 +97,9 @@ const landing = `
   <h1>${SERIES.title}</h1>
   <p class="r-sub">${SERIES.subtitle}</p>
   <p class="r-by">${esc(intro[2].split("\n")[0].trim())}<br />D. Votino, S. Rasmussen, R. Cox</p>
+  <p class="r-by">${inl(definition)}</p>
 </div>${threadNav()}</header>
-<section class="r-question"><div class="container"><blockquote>${esc(question)}</blockquote><div class="r-intro">${after.map(html).join("")}</div></div></section>
+<section class="r-question"><div class="container"><blockquote>${esc(questions[0])}</blockquote><p class="r-sub">${esc(questions[1])}</p><div class="r-intro">${after.map(html).join("")}</div></div></section>
 <div class="container r-rows">${rows}</div>
 <section class="r-end"><div class="container r-end__grid">
   <div><h2>Read the series</h2>${read.text.join("")}${read.links}</div>
@@ -123,7 +129,7 @@ PAPERS.forEach((p, i) => {
   <p class="r-theme">Paper ${p.n} · ${p.theme}<em>${p.tagline}</em></p>
   <h1>${p.title}</h1>
   <p class="r-sub">${p.sub}</p>
-  <div class="r-headrow"><div><p class="r-by">D. Votino<sup>1</sup>, S. Rasmussen<sup>1</sup>, R. Cox<sup>2</sup><br /><small><sup>1</sup> Founders, FlowJoe · <sup>2</sup> Independent researcher</small></p>${status(p)}</div>
+  <div class="r-headrow"><div><p class="r-by">D. Votino<sup>1</sup>, S. Rasmussen<sup>1</sup>, R. Cox<sup>2</sup><br /><small><sup>1</sup> Founders, FlowJoe · <sup>2</sup> Independent researcher</small></p>${status(p)}${reservation(p)}</div>
   <p class="r-actions">${links[0].replace("<a ", '<a class="btn btn--primary" ')}${zenodo(p) ? `<a class="btn btn--ghost" href="${zenodo(p)}">View on Zenodo</a>` : ""}${R ? `<a class="btn btn--ghost" href="#cite">Cite this paper</a>` : ""}</p></div>
 </div></header>
 <div class="container r-paper">
