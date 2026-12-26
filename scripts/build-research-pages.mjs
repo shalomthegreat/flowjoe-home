@@ -67,6 +67,11 @@ ${released ? '  <script src="/js/research.js"></script>\n' : ""}</body>
 </html>
 `;
 const day = (d) => new Date(d + "T00:00:00Z").toLocaleDateString("en-US", {year: "numeric", month: "long", day: "numeric", timeZone: "UTC"});
+// A reservation has no public record. Show the record only in a released build.
+const zenodo = (p) => {
+  const id = p.release?.doi.match(/^10\.5281\/zenodo\.(\d+)$/)?.[1];
+  return id ? `https://zenodo.org/records/${id}` : "";
+};
 const status = (p) => `<p class="r-status"><span>${!released ? "Author review draft" : p ? `Preprint · Version ${p.release.version} · ${day(p.release.date)}` : "Preprints"}</span>${released && p ? ` <a href="https://doi.org/${p.release.doi}">https://doi.org/${p.release.doi}</a>` : ""}</p>`;
 const threadNav = (cur) => `<nav class="r-thread${cur ? " r-thread--small" : ""}" aria-label="The three papers">${F.thread()}<ol>${PAPERS.map((p) => `<li><a href="/research/${p.slug}/"${p.slug === cur ? ' aria-current="page"' : ""}><span>A change of ${p.change}</span><b><span>${p.n}.</span> ${p.theme}</b></a></li>`).join("")}</ol></nav>`;
 
@@ -76,7 +81,7 @@ const question = intro.find((b) => b.startsWith("> ")).slice(2), after = intro.s
 const part = (h) => { const s = need(parts.find((x) => x.startsWith(h)), h); return blocks(s.slice(s.indexOf("\n"))); };
 const landFig = {I: F.tokens, II: F.release, III: F.portable};
 const rows = PAPERS.map((p) => { const b = part(`${p.n}. ${p.theme}`), text = b.slice(2, -1), link = b.at(-1);
-  return `<article class="r-row" id="${p.slug}"><div class="r-row__text"><h2><span>${p.n}</span> ${p.theme}</h2><p class="r-tag">${inl(b[0]).replace(/<\/?em>/g, "")}</p><h3><a href="/research/${p.slug}/">${p.title}</a></h3>${text.map(html).join("")}<p class="r-go">${inl(link)}</p></div>${landFig[p.n]}</article>`; }).join("");
+  return `<article class="r-row" id="${p.slug}"><div class="r-row__text"><h2><span>${p.n}</span> ${p.theme}</h2><p class="r-tag">${inl(b[0]).replace(/<\/?em>/g, "")}</p><h3><a href="/research/${p.slug}/">${p.title}</a></h3>${text.map(html).join("")}<p class="r-go">${inl(link)}${zenodo(p) ? ` &middot; <a href="${zenodo(p)}" aria-label="View on Zenodo — Paper ${p.n}">View on Zenodo</a>` : ""}</p></div>${landFig[p.n]}</article>`; }).join("");
 const list = (h) => { const b = part(h), out = [], links = [];
   for (const x of b) x.startsWith("[") ? links.push(...x.split("\n").map((l) => `<li>${inl(l.trim())}</li>`)) : out.push(html(x));
   return {text: out, links: `<ul class="r-files">${links.join("")}</ul>`}; };
@@ -119,7 +124,7 @@ PAPERS.forEach((p, i) => {
   <h1>${p.title}</h1>
   <p class="r-sub">${p.sub}</p>
   <div class="r-headrow"><div><p class="r-by">D. Votino<sup>1</sup>, S. Rasmussen<sup>1</sup>, R. Cox<sup>2</sup><br /><small><sup>1</sup> Founders, FlowJoe · <sup>2</sup> Independent researcher</small></p>${status(p)}</div>
-  <p class="r-actions">${links[0].replace("<a ", '<a class="btn btn--primary" ')}${R ? `<a class="btn btn--ghost" href="#cite">Cite this paper</a>` : ""}</p></div>
+  <p class="r-actions">${links[0].replace("<a ", '<a class="btn btn--primary" ')}${zenodo(p) ? `<a class="btn btn--ghost" href="${zenodo(p)}">View on Zenodo</a>` : ""}${R ? `<a class="btn btn--ghost" href="#cite">Cite this paper</a>` : ""}</p></div>
 </div></header>
 <div class="container r-paper">
   <aside><nav aria-label="On this page"><ol>${toc.map(([t, a]) => `<li><a href="#${a}">${t}</a></li>`).join("")}${R ? `<li><a href="#cite">Cite this paper</a></li>` : ""}</ol></nav></aside>
