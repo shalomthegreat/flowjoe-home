@@ -85,7 +85,7 @@ const after = intro.slice(3).filter((b) => b !== definition && !b.startsWith("> 
 const part = (h) => { const s = need(parts.find((x) => x.startsWith(h)), h); return blocks(s.slice(s.indexOf("\n"))); };
 const landFig = {I: F.projectMemory, II: F.sharedUnderstanding, III: F.portableKnowledge};
 const rows = PAPERS.map((p) => { const b = part(`${p.n}. ${p.theme}`), text = b.slice(2, -1), link = b.at(-1);
-  return `<article class="r-row" id="${p.slug}"><div class="r-row__text"><h2><span>${p.n}</span> ${p.theme}</h2><p class="r-tag">${esc(p.tagline)}</p><h3><a href="/research/${p.slug}/">${p.title}</a></h3>${reservation(p)}${text.map(html).join("")}<p class="r-go">${inl(link)}${zenodo(p) ? ` &middot; <a href="${zenodo(p)}" aria-label="View on Zenodo — Paper ${p.n}">View on Zenodo</a>` : ""}</p></div>${landFig[p.n]}</article>`; }).join("");
+  return `<article class="r-row" id="${p.slug}"><div class="r-row__text"><h2><span>${p.n}</span> ${p.theme}</h2><p class="r-tag">${esc(p.tagline)}</p><h3><a href="/research/${p.slug}/">${p.title}</a></h3><p><em>${esc(p.sub)}</em></p>${reservation(p)}${text.map(html).join("")}<p class="r-go">${inl(link)}${zenodo(p) ? ` &middot; <a href="${zenodo(p)}" aria-label="View on Zenodo — Paper ${p.n}">View on Zenodo</a>` : ""}</p></div>${landFig[p.n]}</article>`; }).join("");
 const list = (h) => { const b = part(h), out = [], links = [];
   for (const x of b) x.startsWith("[") ? links.push(...x.split("\n").map((l) => `<li>${inl(l.trim())}</li>`)) : out.push(html(x));
   return {text: out, links: `<ul class="r-files">${links.join("")}</ul>`}; };

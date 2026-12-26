@@ -45,20 +45,20 @@ export const saturdayCopy = fig("A new maintainer.", `<div class="r-trace">
 </div>`, "A compatible tool can reopen the reasoning from the same revision as the work. The new workspace decides who may change it.", "The repository links the updated booking code and screen to the decision and the staffing plan. The receiving workspace sets its own permissions.");
 
 // Examples on the overview illustrate the methods. The individual papers retain their own worked cases.
-export const projectMemory = fig("Persistence.", `<div class="r-trace">
-  <div class="is-main"><small>Example · Starting a new AI conversation</small><b>“We tried that months ago. Why are we starting over?”</b><span>Your new assistant suggests cutting “Save and return” from a long application form to make it simpler.</span></div>
-  <div><small>What people told you</small><b>“I came back with my documents. My answers were gone.”</b><span>The interview is linked to the design.</span></div>
-  <div><small>What the team learned</small><b>Let people finish later.</b><span>The design note explains which problem the button solves.</span></div>
-</div>`, "The next assistant can use the interview to propose a shorter form that still saves progress. You can check its reasoning against the original words.", "Illustration. A new assistant proposes removing Save and return. A design note links to an interview about losing work. Both the designer and assistant can check why saving progress matters.");
+export const projectMemory = fig(S, `<div class="r-trace">
+  <div class="is-main"><small>Community transport · Research</small><b>What if I can get there but can’t get home?</b><span>Riders hesitate to book a trip without knowing they can return.</span></div>
+  <div><small>Design decision</small><b>Confirm both journeys together.</b><span>The booking policy links to the interviews that explain it.</span></div>
+  <div><small>A year later</small><b>The researcher has left.</b><span>A new designer follows the link before changing the booking process.</span></div>
+</div>`, "The designer can change the screen while preserving the commitment that riders relied on.", "Illustration. Rider interviews explain why the service confirms both journeys together. After the researcher leaves, a designer can trace the booking policy back to those interviews.");
 
-export const sharedUnderstanding = fig("Collaboration.", `<div class="r-trace">
-  <div class="is-main"><small>Example · Three teams using different AI assistants</small><b>“All three teams promised something we can’t deliver.”</b><span>The website, launch email and support replies all say anyone can join. Each team worked from the same early plan.</span></div>
-  <div><small>What changed</small><b>Access is by invitation.</b><span>After testing, the team approved a limited launch.</span></div>
-  <div><small>What needs review</small><b>Three promises to revise</b><span>The revised plan links to the sign-up page, the email and the support guidance.</span></div>
-</div>`, "Agreement hid the error. Checking each team’s work against the shared plan reveals exactly what needs to change before the announcement goes out.", "Illustration. Three teams agree on open enrollment using different assistants. Checking the shared plan reveals a switch to invitations and identifies the three messages to revise.");
+export const sharedUnderstanding = fig(S, `<div class="r-trace">
+  <div class="is-main"><small>Community transport · Launch</small><b>Both teams promise a fixed return time.</b><span>The booking screen and the call center script agree. Both reflect the original timetable.</span></div>
+  <div><small>Revised policy</small><b>Guarantee the ride home within a pickup window.</b><span>The team can reserve a seat but can no longer promise an exact time.</span></div>
+  <div><small>Review</small><b>Check what riders actually receive.</b><span>Revisit the screen and script, then verify that the return seat is reserved.</span></div>
+</div>`, "The original commitment still holds. The time riders can expect has changed.", "Illustration. Two teams promise a fixed return time after the policy changed to a pickup window. Reviewers must check the wording and whether a return seat is actually reserved.");
 
-export const portableKnowledge = fig("Portability.", `<div class="r-trace">
-  <div class="is-main"><small>Example · Taking over someone else’s project</small><b>“I have every file. Can I explain where this number came from?”</b><span>You inherit a report on how many people a community program reached. The author has left. Two spreadsheets give different totals.</span></div>
-  <div><small>Follow the chart</small><b>One sheet counts visits.</b><span>It counts the same person again each time they return.</span></div>
-  <div><small>Follow the author’s note</small><b>The report counts people.</b><span>The note explains the difference and links to the calculation used in the chart.</span></div>
-</div>`, "A Smart Repo keeps the chart, calculation and explanation together. A new analyst and an assistant can trace the result in another compatible tool, without access to the author’s account.", "Illustration. A report counts people while a second spreadsheet counts visits. A Smart Repo preserves the author’s note linking the chart to the calculation so another team can check the result.");
+export const portableKnowledge = fig(S, `<div class="r-trace">
+  <div class="is-main"><small>Community transport · New operator</small><b>Which part of the promise can we change?</b><span>The new operator uses different planning software. Two versions of the timetable survive.</span></div>
+  <div><small>What travels</small><b>The evidence behind the policy</b><span>A note links the rider research, the revised timetable and the approved wording.</span></div>
+  <div><small>What a compatible reader could show</small><b>Why the return seat matters</b><span>The operator can trace the guarantee to the interviews and the pickup window to the later revision.</span></div>
+</div>`, "The record explains the decision. The new operator must establish who can authorize a change.", "Illustration. A new operator could use a compatible reader to distinguish the original guarantee of a return seat from the later change to pickup times. A past approval grants no new permission.");
