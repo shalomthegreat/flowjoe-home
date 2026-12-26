@@ -2099,6 +2099,10 @@ h1, h2, h3 { color: var(--text-100); line-height: 1.08; font-weight: 600; }
   .nav__links .nav__connect-btn { color: var(--amber-300); }
 }
 
+/* Nine links share the header: tighten them just above the menu breakpoint so none wraps. */
+@media (min-width: 941px) and (max-width: 1140px) { .nav__links { gap: 16px; } .nav__links a { font-size: 0.86rem; } .nav__links a, .nav__right .btn { white-space: nowrap; } .nav__right { gap: 10px; } }
+@media (min-width: 941px) and (max-width: 1000px) { .nav__links { gap: 12px; } }
+
 @media (max-width: 760px) {
 
     /* ---- 3. The Big Idea ---- */

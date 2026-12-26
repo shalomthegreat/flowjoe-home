@@ -1,0 +1,12 @@
+// One record per paper. Listings, paper pages, downloads, citations and page metadata all read from here.
+// release stays null while a paper is an author review draft. Once its DOI resolves, set {doi: "10.…", version: "…", date: "YYYY-MM-DD"} for
+// all three papers, put the release PDFs in the papers folder and rebuild: the label, DOI link, citation, BibTeX and citation metadata then appear.
+export const SERIES = {title: "The Architecture of Project Intelligence", subtitle: "Persistence, Collaboration and Portability in Human–AI Workspaces", pdf: "THE_ARCHITECTURE_OF_PROJECT_INTELLIGENCE.pdf"};
+export const PAPERS = [
+  {n: "I", slug: "persistence", theme: "Persistence", tagline: "Intelligence survives the model.", change: "model", source: "SECONDARY_AGENT_HARNESSES", key: "votino_persistence", release: null,
+    scope: [["The model handoffs", "The 96 calls comprise 24 writers and 72 readers. These are paired observations over 12 scenarios, with one generation per condition."], ["The permission checks", "These checks used controlled dependencies and application handlers. They establish behavior at the tested boundaries."], ["People", "Human performance remains an open question."]]},
+  {n: "II", slug: "collaboration", theme: "Collaboration", tagline: "Intelligence transcends the individual.", change: "contributor", source: "SHARED_PROJECT_INTELLIGENCE", key: "votino_collaboration", release: null,
+    scope: [["The schedules", "The counts describe this finite design. They do not estimate the frequency of stale work in deployed teams."], ["The model answers", "One response per condition on 12 cases gives little basis for ranking formats or predicting how teams will implement a release."], ["The schedule simulation", "It bypasses network transport and authentication. No person or language model generated an answer."]]},
+  {n: "III", slug: "portability", theme: "Portability", tagline: "Intelligence travels with the project.", change: "application", source: "SMART_REPOSITORIES", key: "votino_portability", release: null,
+    scope: [["The game project", "This is a consistency check on a prepared project. The views share an authoring history. Agreement cannot tell us whether the level was too hard or how quickly a person would find it."], ["The edit pairs", "The counts exhaust a small set of chosen edits. Reversing a pair tests directionality and does not supply an independent sample of real repositories."], ["Other tools", "Independent implementations would be needed to demonstrate interoperability."]]},
+];
