@@ -75,7 +75,7 @@ const zenodo = (p) => {
   return id ? `https://zenodo.org/records/${id}` : "";
 };
 const status = (p) => `<p class="r-status"><span>${!released ? "Author review draft" : p ? `Preprint · Version ${p.release.version} · ${day(p.release.date)}` : "Preprints"}</span>${released && p ? ` <a href="https://doi.org/${p.release.doi}">https://doi.org/${p.release.doi}</a>` : ""}</p>`;
-const threadNav = (cur) => `<nav class="r-thread${cur ? " r-thread--small" : ""}" aria-label="The three papers">${F.thread()}<ol>${PAPERS.map((p) => `<li><a href="/research/${p.slug}/"${p.slug === cur ? ' aria-current="page"' : ""}><span>A change of ${p.change}</span><b><span>${p.n}.</span> ${p.theme}</b></a></li>`).join("")}</ol></nav>`;
+const threadNav = (cur) => `<nav class="r-thread${cur ? " r-thread--small" : ""}" aria-label="The three papers">${F.thread()}<ol>${PAPERS.map((p) => `<li><a href="/research/${p.slug}/"${p.slug === cur ? ' aria-current="page"' : ""}><span>${p.dimension}</span><b><span>${p.n}.</span> ${p.theme}</b></a></li>`).join("")}</ol></nav>`;
 
 /* Landing */
 const L = md("RESEARCH_PAGE_DRAFT.md"), parts = L.split(/^## /m), intro = blocks(parts[0]);
