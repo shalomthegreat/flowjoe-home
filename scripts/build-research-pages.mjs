@@ -74,7 +74,7 @@ const threadNav = (cur) => `<nav class="r-thread${cur ? " r-thread--small" : ""}
 const L = md("RESEARCH_PAGE_DRAFT.md"), parts = L.split(/^## /m), intro = blocks(parts[0]);
 const question = intro.find((b) => b.startsWith("> ")).slice(2), after = intro.slice(3).filter((b) => !b.startsWith("> "));
 const part = (h) => { const s = need(parts.find((x) => x.startsWith(h)), h); return blocks(s.slice(s.indexOf("\n"))); };
-const landFig = {I: F.handoffs, II: F.schedules, III: F.islands};
+const landFig = {I: F.tokens, II: F.release, III: F.portable};
 const rows = PAPERS.map((p) => { const b = part(`${p.n}. ${p.theme}`), text = b.slice(2, -1), link = b.at(-1);
   return `<article class="r-row" id="${p.slug}"><div class="r-row__text"><h2><span>${p.n}</span> ${p.theme}</h2><p class="r-tag">${inl(b[0]).replace(/<\/?em>/g, "")}</p><h3><a href="/research/${p.slug}/">${p.title}</a></h3>${text.map(html).join("")}<p class="r-go">${inl(link)}</p></div>${landFig[p.n]}</article>`; }).join("");
 const list = (h) => { const b = part(h), out = [], links = [];
@@ -95,18 +95,18 @@ const landing = `
   <div><h2>Examine the evidence</h2>${ev.text[0]}${ev.links}</div>
   <div class="r-limits">${ev.text.slice(1).join("")}</div>
 </div></section>`;
-fs.writeFileSync(path.join(root, "research/index.html"), page("Research | FlowJoe", "The Architecture of Project Intelligence, a three-part research series from the FlowJoe Science Team.", "https://flowjoe.app/research/", landing));
+fs.writeFileSync(path.join(root, "research/index.html"), page("Research | FlowJoe", "Three methods for keeping project knowledge understandable and usable as AI models, teams and tools change.", "https://flowjoe.app/research/", landing));
 
 /* Papers */
 const pages = md("RESEARCH_PAPER_PAGES.md").split(/^---$/m);
-const slots = {persistence: {"What the workspace remembers": F.booking, "Who controls the action?": F.control, "What we measured": F.tokens}, collaboration: {lede: F.release, "Three questions for a release review": "", "What we measured": F.wording + F.schedules}, portability: {"One revision, two views": F.islands, "What we measured": F.merges}};
+const slots = {persistence: {"What the workspace remembers": F.booking, "Who controls the action?": F.control, "How much of a project does a model need?": F.tokens}, collaboration: {lede: F.release, "Why consensus can mislead": F.schedules}, portability: {"Reopening the reasoning behind a project": F.portable, "One revision, two views": F.islands}};
 const id = (s) => s.toLowerCase().replace(/[^a-z]+/g, "-").replace(/-$/, "");
 PAPERS.forEach((p, i) => {
   const secs = pages[i].split(/^### /m), lede = blocks(secs[0]).at(-1); let files = "";
   const body = secs.slice(1).map((s) => { const h = s.slice(0, s.indexOf("\n")).trim(), bs = blocks(s.slice(s.indexOf("\n"))).filter((b) => { if (!b.startsWith("[")) return true; files = b; return false; });
     return {h, html: `<section id="${id(h)}"><h2>${h}</h2>${bs.map(html).join("")}${slots[p.slug][h] || ""}</section>`}; });
   const links = files.split("\n").map((l) => inl(l.trim())), others = PAPERS.filter((o) => o !== p);
-  const toc = [["Abstract", "abstract"], ...body.map((b) => [b.h, id(b.h)]), ["Experimental scope", "scope"], ...(links.length > 1 ? [["Technical supplement", "supplement"]] : [])];
+  const toc = [["Abstract", "abstract"], ...body.map((b) => [b.h, id(b.h)]), ["About the evidence", "scope"], ...(links.length > 1 ? [["Technical supplement", "supplement"]] : [])];
   const url = `https://flowjoe.app/research/${p.slug}/`, R = p.release;
   const cite = R && `D. Votino, S. Rasmussen, R. Cox. ${p.title}. FlowJoe Science Team, Paper ${p.n}, version ${R.version}, ${R.date.slice(0, 4)}. Preprint. https://doi.org/${R.doi}`;
   const bib = R && `@misc{${p.key},\n  author    = {Votino, D. and Rasmussen, S. and Cox, R.},\n  title     = {${p.title}},\n  year      = {${R.date.slice(0, 4)}},\n  version   = {${R.version}},\n  publisher = {Zenodo},\n  doi       = {${R.doi}},\n  url       = {${url}}\n}`;
@@ -127,7 +127,7 @@ PAPERS.forEach((p, i) => {
     <section id="abstract" class="r-abstract"><h2>Abstract</h2><p>${esc(p.abstract)}</p><p class="r-keys"><b>Keywords</b> ${esc(p.keywords)}</p></section>
     <p class="r-lede">${inl(lede)}</p>${slots[p.slug].lede || ""}
     ${body.map((b) => b.html).join("\n    ")}
-    <section id="scope"><h2>Experimental scope</h2><dl class="r-scope">${p.scope.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl><p class="r-note">${esc(p.disclosure)}</p></section>
+    <section id="scope"><h2>About the evidence</h2><dl class="r-scope">${p.scope.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl><p class="r-note">${esc(p.disclosure)}</p></section>
     ${links.length > 1 ? `<section id="supplement"><h2>Technical supplement</h2><ul class="r-files">${links.slice(1).map((l) => `<li>${l}</li>`).join("")}</ul></section>` : ""}
     ${R ? `<section id="cite" class="r-cite"><h2>Cite this paper</h2><p id="cite-text">${esc(cite)}</p><button type="button" class="btn btn--sm btn--ghost" data-copy="cite-text">Copy citation</button><pre id="bib-text" tabindex="0">${esc(bib)}</pre><button type="button" class="btn btn--sm btn--ghost" data-copy="bib-text">Copy BibTeX</button></section>` : ""}
   </div>
