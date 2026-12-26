@@ -80,11 +80,10 @@ const threadNav = (cur) => `<nav class="r-thread${cur ? " r-thread--small" : ""}
 /* Landing */
 const L = md("RESEARCH_PAGE_DRAFT.md"), parts = L.split(/^## /m), intro = blocks(parts[0]);
 const definition = need(intro.find((b) => b.startsWith("**Project intelligence**")), "project intelligence definition");
-const questions = intro.filter((b) => b.startsWith("> ")).map((b) => b.slice(2));
-need(questions.length === 2, "research question or human comprehension question");
+const thesis = need(intro.find((b) => b.startsWith("> ")), "series thesis").slice(2);
 const after = intro.slice(3).filter((b) => b !== definition && !b.startsWith("> "));
 const part = (h) => { const s = need(parts.find((x) => x.startsWith(h)), h); return blocks(s.slice(s.indexOf("\n"))); };
-const landFig = {I: F.saturdayMemory, II: F.saturdayTeam, III: F.saturdayCopy};
+const landFig = {I: F.projectMemory, II: F.sharedUnderstanding, III: F.portableKnowledge};
 const rows = PAPERS.map((p) => { const b = part(`${p.n}. ${p.theme}`), text = b.slice(2, -1), link = b.at(-1);
   return `<article class="r-row" id="${p.slug}"><div class="r-row__text"><h2><span>${p.n}</span> ${p.theme}</h2><p class="r-tag">${esc(p.tagline)}</p><h3><a href="/research/${p.slug}/">${p.title}</a></h3>${reservation(p)}${text.map(html).join("")}<p class="r-go">${inl(link)}${zenodo(p) ? ` &middot; <a href="${zenodo(p)}" aria-label="View on Zenodo — Paper ${p.n}">View on Zenodo</a>` : ""}</p></div>${landFig[p.n]}</article>`; }).join("");
 const list = (h) => { const b = part(h), out = [], links = [];
@@ -99,7 +98,7 @@ const landing = `
   <p class="r-by">${esc(intro[2].split("\n")[0].trim())}<br />D. Votino, S. Rasmussen, R. Cox</p>
   <p class="r-by">${inl(definition)}</p>
 </div>${threadNav()}</header>
-<section class="r-question"><div class="container"><blockquote>${esc(questions[0])}</blockquote><p class="r-sub">${esc(questions[1])}</p><div class="r-intro">${after.map(html).join("")}</div></div></section>
+<section class="r-question"><div class="container"><blockquote>${esc(thesis)}</blockquote><div class="r-intro">${after.map(html).join("")}</div></div></section>
 <div class="container r-rows">${rows}</div>
 <section class="r-end"><div class="container r-end__grid">
   <div><h2>Read the series</h2>${read.text.join("")}${read.links}</div>

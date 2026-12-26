@@ -32,12 +32,7 @@ export function thread() {
   return `<svg viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"><g class="strands">${out.join("")}</g><path class="line" d="M0 118C70 118 170 84 250 84S420 116 500 116S680 76 750 76S920 104 1000 104"/></svg>`;
 }
 
-// One illustrative project, revisited when the assistant, team and tools change.
-export const saturdayMemory = fig("A new assistant.", `<div class="r-trace">
-  <div class="is-main"><small>Saturday bookings · Approved decision</small><b>“Why is noon the last appointment?”</b><span>The founder and the new assistant can open the same decision.</span></div>
-  <div><small>Linked evidence</small><b>Staff leave at one</b><span>Every appointment takes an hour.</span></div>
-  <div class="is-pending"><small>Later suggestion</small><b>Stay open longer</b><span>The interview raises the idea. Approval is still pending.</span></div>
-</div>`, "The assistant can explain the cutoff and point to the roster. The founder can check the answer without rereading months of chat.", "An hour-long appointment must start by noon because the shift ends at one. A later suggestion to extend hours awaits approval. The founder and assistant can check the same sources.");
+// The paper pages follow the Saturday bookings case.
 export const saturdayTeam = fig("A team review.", `<div class="r-trace">
   <div class="is-main"><small>Saturday bookings · Revised decision</small><b>The team approves later appointments.</b><span>A longer shift now covers the afternoon.</span></div>
   <div><small>Engineer’s view</small><b>Service updated</b><span>The system accepts afternoon bookings.</span></div>
@@ -48,3 +43,22 @@ export const saturdayCopy = fig("A new maintainer.", `<div class="r-trace">
   <div><small>What changed</small><b>Booking code and screen</b><span>Both now offer afternoon appointments.</span></div>
   <div><small>Why it changed</small><b>A longer shift</b><span>The decision links to the revised staffing plan.</span></div>
 </div>`, "A compatible tool can reopen the reasoning from the same revision as the work. The new workspace decides who may change it.", "The repository links the updated booking code and screen to the decision and the staffing plan. The receiving workspace sets its own permissions.");
+
+// Examples on the overview illustrate the methods. The individual papers retain their own worked cases.
+export const projectMemory = fig("Persistence.", `<div class="r-trace">
+  <div class="is-main"><small>Example · Starting a new AI conversation</small><b>“We tried that months ago. Why are we starting over?”</b><span>Your new assistant suggests cutting “Save and return” from a long application form to make it simpler.</span></div>
+  <div><small>What people told you</small><b>“I came back with my documents. My answers were gone.”</b><span>The interview is linked to the design.</span></div>
+  <div><small>What the team learned</small><b>Let people finish later.</b><span>The design note explains which problem the button solves.</span></div>
+</div>`, "The next assistant can use the interview to propose a shorter form that still saves progress. You can check its reasoning against the original words.", "Illustration. A new assistant proposes removing Save and return. A design note links to an interview about losing work. Both the designer and assistant can check why saving progress matters.");
+
+export const sharedUnderstanding = fig("Collaboration.", `<div class="r-trace">
+  <div class="is-main"><small>Example · Three teams using different AI assistants</small><b>“All three teams promised something we can’t deliver.”</b><span>The website, launch email and support replies all say anyone can join. Each team worked from the same early plan.</span></div>
+  <div><small>What changed</small><b>Access is by invitation.</b><span>After testing, the team approved a limited launch.</span></div>
+  <div><small>What needs review</small><b>Three promises to revise</b><span>The revised plan links to the sign-up page, the email and the support guidance.</span></div>
+</div>`, "Agreement hid the error. Checking each team’s work against the shared plan reveals exactly what needs to change before the announcement goes out.", "Illustration. Three teams agree on open enrollment using different assistants. Checking the shared plan reveals a switch to invitations and identifies the three messages to revise.");
+
+export const portableKnowledge = fig("Portability.", `<div class="r-trace">
+  <div class="is-main"><small>Example · Taking over someone else’s project</small><b>“I have every file. Can I explain where this number came from?”</b><span>You inherit a report on how many people a community program reached. The author has left. Two spreadsheets give different totals.</span></div>
+  <div><small>Follow the chart</small><b>One sheet counts visits.</b><span>It counts the same person again each time they return.</span></div>
+  <div><small>Follow the author’s note</small><b>The report counts people.</b><span>The note explains the difference and links to the calculation used in the chart.</span></div>
+</div>`, "A Smart Repo keeps the chart, calculation and explanation together. A new analyst and an assistant can trace the result in another compatible tool, without access to the author’s account.", "Illustration. A report counts people while a second spreadsheet counts visits. A Smart Repo preserves the author’s note linking the chart to the calculation so another team can check the result.");
