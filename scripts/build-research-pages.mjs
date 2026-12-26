@@ -79,9 +79,9 @@ const threadNav = (cur) => `<nav class="r-thread${cur ? " r-thread--small" : ""}
 const L = md("RESEARCH_PAGE_DRAFT.md"), parts = L.split(/^## /m), intro = blocks(parts[0]);
 const question = intro.find((b) => b.startsWith("> ")).slice(2), after = intro.slice(3).filter((b) => !b.startsWith("> "));
 const part = (h) => { const s = need(parts.find((x) => x.startsWith(h)), h); return blocks(s.slice(s.indexOf("\n"))); };
-const landFig = {I: F.tokens, II: F.release, III: F.portable};
+const landFig = {I: F.saturdayMemory, II: F.saturdayTeam, III: F.saturdayCopy};
 const rows = PAPERS.map((p) => { const b = part(`${p.n}. ${p.theme}`), text = b.slice(2, -1), link = b.at(-1);
-  return `<article class="r-row" id="${p.slug}"><div class="r-row__text"><h2><span>${p.n}</span> ${p.theme}</h2><p class="r-tag">${inl(b[0]).replace(/<\/?em>/g, "")}</p><h3><a href="/research/${p.slug}/">${p.title}</a></h3>${text.map(html).join("")}<p class="r-go">${inl(link)}${zenodo(p) ? ` &middot; <a href="${zenodo(p)}" aria-label="View on Zenodo — Paper ${p.n}">View on Zenodo</a>` : ""}</p></div>${landFig[p.n]}</article>`; }).join("");
+  return `<article class="r-row" id="${p.slug}"><div class="r-row__text"><h2><span>${p.n}</span> ${p.headline}</h2><p class="r-tag">${p.theme} · ${inl(b[0]).replace(/<\/?em>/g, "")}</p><h3><a href="/research/${p.slug}/">${p.title}</a></h3>${text.map(html).join("")}<p class="r-go">${inl(link)}${zenodo(p) ? ` &middot; <a href="${zenodo(p)}" aria-label="View on Zenodo — Paper ${p.n}">View on Zenodo</a>` : ""}</p></div>${landFig[p.n]}</article>`; }).join("");
 const list = (h) => { const b = part(h), out = [], links = [];
   for (const x of b) x.startsWith("[") ? links.push(...x.split("\n").map((l) => `<li>${inl(l.trim())}</li>`)) : out.push(html(x));
   return {text: out, links: `<ul class="r-files">${links.join("")}</ul>`}; };
@@ -104,7 +104,7 @@ fs.writeFileSync(path.join(root, "research/index.html"), page("Research | FlowJo
 
 /* Papers */
 const pages = md("RESEARCH_PAPER_PAGES.md").split(/^---$/m);
-const slots = {persistence: {"What the workspace remembers": F.booking, "Who controls the action?": F.control, "How much of a project does a model need?": F.tokens}, collaboration: {lede: F.release, "Why consensus can mislead": F.schedules}, portability: {"Reopening the reasoning behind a project": F.portable, "One revision, two views": F.islands}};
+const slots = {persistence: {"What the workspace remembers": F.booking, "Who controls the action?": F.control}, collaboration: {"One decision, different work": F.saturdayTeam}, portability: {"Reopening the reasoning behind a project": F.saturdayCopy, "Why the order people chose matters": F.islands}};
 const id = (s) => s.toLowerCase().replace(/[^a-z]+/g, "-").replace(/-$/, "");
 PAPERS.forEach((p, i) => {
   const secs = pages[i].split(/^### /m), lede = blocks(secs[0]).at(-1); let files = "";
@@ -129,7 +129,7 @@ PAPERS.forEach((p, i) => {
 <div class="container r-paper">
   <aside><nav aria-label="On this page"><ol>${toc.map(([t, a]) => `<li><a href="#${a}">${t}</a></li>`).join("")}${R ? `<li><a href="#cite">Cite this paper</a></li>` : ""}</ol></nav></aside>
   <div class="r-body">
-    <section id="abstract" class="r-abstract"><h2>Abstract</h2><p>${esc(p.abstract)}</p><p class="r-keys"><b>Keywords</b> ${esc(p.keywords)}</p></section>
+    <section id="abstract" class="r-abstract"><h2>Abstract</h2><p>${inl(p.abstract)}</p><p class="r-keys"><b>Keywords</b> ${esc(p.keywords)}</p></section>
     <p class="r-lede">${inl(lede)}</p>${slots[p.slug].lede || ""}
     ${body.map((b) => b.html).join("\n    ")}
     <section id="scope"><h2>About the evidence</h2><dl class="r-scope">${p.scope.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl><p class="r-note">${esc(p.disclosure)}</p></section>
