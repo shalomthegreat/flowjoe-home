@@ -5,7 +5,7 @@ import {SERIES, PAPERS} from "./research/papers.mjs"; import * as F from "./rese
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), src = path.resolve(process.argv[2] || "");
 const md = (f) => fs.readFileSync(path.join(src, f), "utf8");
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-const href = (u) => (/\.(pdf|zip)$/.test(u) ? "/research/files/" + u + "?v=" + encodeURIComponent(edition) : u.startsWith("/research/") ? u + "/" : u);
+const href = (u) => (/\.(pdf|zip)$/.test(u) ? "/research/files/" + downloadName(u) : u.startsWith("/research/") ? u + "/" : u);
 const inl = (s) => esc(s).replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, t, u) => `<a href="${href(u)}">${t}</a>`).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(/\*([^*]+)\*/g, "<em>$1</em>");
 const blocks = (t) => t.trim().split(/\n\s*\n/).map((b) => b.trim()).filter(Boolean);
 const html = (b) => (/^\d\. /.test(b) ? `<ol>${b.split("\n").map((l) => `<li>${inl(l.replace(/^\d\. /, ""))}</li>`).join("")}</ol>` : `<p>${inl(b)}</p>`);
@@ -23,9 +23,17 @@ for (const p of PAPERS) {
   p.disclosure = need(m.match(/^D\. Votino and S\. Rasmussen are founders.*$/m), "disclosure")[0];
   for (const [, t] of p.scope) if (!m.includes(t)) throw Error(`${p.slug}: scope text is not in the manuscript: ${t}`);
 }
-// The public filenames stay stable. A new edition must bypass cached copies of the previous downloads.
+// Existing citations keep their original paths. Readers get a distinct filename for each edition.
 const edition = PAPERS[0].edition;
 if (PAPERS.some((p) => p.edition !== edition)) throw Error("Use one edition for all three papers");
+const files = new Map([
+  [SERIES.pdf, "The-Architecture-of-Project-Intelligence"],
+  ["EXECUTIVE_BRIEF.pdf", "Executive-Brief"],
+  ...PAPERS.map((p) => [p.source + ".pdf", p.n + "-" + p.title.replace(/[^a-zA-Z0-9]+/g, "-")]),
+  ["READING_PROJECT_CONTEXT.pdf", "SMART-Repository-Interchange-Profile"],
+  ["PROJECT_INTELLIGENCE_EVIDENCE.zip", "Experimental-Materials"],
+]);
+const downloadName = (file) => `flowjoe-${need(files.get(file), file).toLowerCase()}-v${encodeURIComponent(edition.toLowerCase().replace(/^v/, ""))}${path.extname(file)}`;
 const shell = fs.readFileSync(path.join(root, "pricing/index.html"), "utf8");
 const cut = (a, b) => { const i = shell.indexOf(a), j = shell.indexOf(b, i); return shell.slice(i, j + b.length); };
 const header = cut('<header class="nav"', "</header>").replace(' aria-current="page"', "").replace('<a href="/research/">', '<a href="/research/" aria-current="page">');
@@ -100,6 +108,7 @@ const landing = `
   <h1>${SERIES.title}</h1>
   <p class="r-sub">${SERIES.subtitle}</p>
   <p class="r-by">${esc(intro[2].split("\n")[0].trim())}<br />D. Votino, S. Rasmussen, R. Cox</p>
+  <p class="r-by r-go">Read the papers (PDF) &nbsp; ${PAPERS.map((p) => `<a href="${href(p.source + ".pdf")}" aria-label="${p.n}. ${p.theme} — ${p.title} (PDF)">${p.n}.&nbsp;${p.theme}</a>`).join(" &middot; ")} &middot; <a href="${href(SERIES.pdf)}">Complete&nbsp;series</a></p>
   <p class="r-by">${inl(definition)}</p>
 </div>${threadNav()}</header>
 <section class="r-question"><div class="container"><blockquote>${esc(thesis)}</blockquote><div class="r-intro">${after.map(html).join("")}</div></div></section>
@@ -153,8 +162,11 @@ PAPERS.forEach((p, i) => {
 <section class="r-more"><h2 class="sr-only">The series</h2>${threadNav(p.slug)}<div class="container r-more__grid">${others.map((o) => `<a href="/research/${o.slug}/"><span>Paper ${o.n} · ${o.theme}</span><b>${o.title}</b><em>${o.tagline}</em></a>`).join("")}<a class="r-back" href="/research/">Back to Research</a></div></section>`, meta));
 });
 
-/* Downloads: only the files the pages link to */
-const FILES = [SERIES.pdf, "EXECUTIVE_BRIEF.pdf", ...PAPERS.map((p) => p.source + ".pdf"), "READING_PROJECT_CONTEXT.pdf", "PROJECT_INTELLIGENCE_EVIDENCE.zip"];
-fs.mkdirSync(path.join(root, "research/files"), {recursive: true});
-for (const f of FILES) fs.copyFileSync(path.join(src, f), path.join(root, "research/files", f));
-console.log(`Built 4 research pages (${released ? "preprints" : "preprints with reserved DOIs"}) and ${FILES.length} downloads`);
+/* Keep stable links in existing PDFs and bookmarks working. */
+const downloads = path.join(root, "research/files");
+fs.mkdirSync(downloads, {recursive: true});
+for (const file of files.keys()) {
+  fs.copyFileSync(path.join(src, file), path.join(downloads, file));
+  fs.copyFileSync(path.join(src, file), path.join(downloads, downloadName(file)));
+}
+console.log(`Built 4 research pages (${released ? "preprints" : "preprints with reserved DOIs"}) and ${files.size} downloads`);
