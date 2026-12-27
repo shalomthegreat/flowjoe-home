@@ -64,7 +64,7 @@ ${extra}  ${fonts}<link rel="stylesheet" href="/css/tokens.css" />
   ${footer}
   <script src="/js/main.js"></script>
   <script src="/js/research-thread.js"></script>
-${released ? '  <script src="/js/research.js"></script>\n' : ""}</body>
+${extra ? '  <script src="/js/research.js"></script>\n' : ""}</body>
 </html>
 `;
 const day = (d) => new Date(d + "T00:00:00Z").toLocaleDateString("en-US", {year: "numeric", month: "long", day: "numeric", timeZone: "UTC"});
@@ -74,7 +74,7 @@ const zenodo = (p) => {
   const id = p.release?.doi.match(/^10\.5281\/zenodo\.(\d+)$/)?.[1];
   return id ? `https://zenodo.org/records/${id}` : "";
 };
-const status = (p) => `<p class="r-status"><span>${!released ? "Author review draft" : p ? `Preprint · Version ${p.release.version} · ${day(p.release.date)}` : "Preprints"}</span>${released && p ? ` <a href="https://doi.org/${p.release.doi}">https://doi.org/${p.release.doi}</a>` : ""}</p>`;
+const status = (p) => `<p class="r-status"><span>${!p ? "Preprints" : released ? `Preprint · Version ${p.release.version} · ${day(p.release.date)}` : "Preprint"}</span>${released && p ? ` <a href="https://doi.org/${p.release.doi}">https://doi.org/${p.release.doi}</a>` : ""}</p>`;
 const threadNav = (cur) => `<nav class="r-thread${cur ? " r-thread--small" : ""}" aria-label="The three papers">${F.thread()}<ol>${PAPERS.map((p) => `<li><a href="/research/${p.slug}/"${p.slug === cur ? ' aria-current="page"' : ""}><span>${p.dimension}</span><b><span>${p.n}.</span> ${p.theme}</b></a></li>`).join("")}</ol></nav>`;
 
 /* Landing */
@@ -118,9 +118,13 @@ PAPERS.forEach((p, i) => {
   const links = files.split("\n").map((l) => inl(l.trim())), others = PAPERS.filter((o) => o !== p);
   const toc = [["Abstract", "abstract"], ...body.map((b) => [b.h, id(b.h)]), ["About the evidence", "scope"], ...(links.length > 1 ? [["Technical supplement", "supplement"]] : [])];
   const url = `https://flowjoe.app/research/${p.slug}/`, R = p.release;
-  const cite = R && `D. Votino, S. Rasmussen, R. Cox. ${p.title}. FlowJoe Science Team, Paper ${p.n}, version ${R.version}, ${R.date.slice(0, 4)}. Preprint. https://doi.org/${R.doi}`;
-  const bib = R && `@misc{${p.key},\n  author    = {Votino, D. and Rasmussen, S. and Cox, R.},\n  title     = {${p.title}},\n  year      = {${R.date.slice(0, 4)}},\n  version   = {${R.version}},\n  publisher = {Zenodo},\n  doi       = {${R.doi}},\n  url       = {${url}}\n}`;
-  const meta = R ? [["title", p.title], ["author", "Votino, D."], ["author", "Rasmussen, S."], ["author", "Cox, R."], ["publication_date", R.date.replaceAll("-", "/")], ["doi", R.doi], ["pdf_url", `https://flowjoe.app/research/files/${p.source}.pdf`]].map(([k, v]) => `  <meta name="citation_${k}" content="${v}" />\n`).join("") : "";
+  const cite = R ? `D. Votino, S. Rasmussen, R. Cox. ${p.title}. FlowJoe Science Team, Paper ${p.n}, version ${R.version}, ${R.date.slice(0, 4)}. Preprint. https://doi.org/${R.doi}`
+    : `D. Votino, S. Rasmussen, R. Cox. ${p.title}. FlowJoe Science Team, Paper ${p.n}. Preprint. ${url}`;
+  const publication = R
+    ? `  year      = {${R.date.slice(0, 4)}},\n  version   = {${R.version}},\n  publisher = {Zenodo},\n  doi       = {${R.doi}},`
+    : `  howpublished = {FlowJoe Science Team},\n  note      = {Preprint, Paper ${p.n}},`;
+  const bib = `@misc{${p.key},\n  author    = {Votino, D. and Rasmussen, S. and Cox, R.},\n  title     = {${p.title}},\n${publication}\n  url       = {${url}}\n}`;
+  const meta = [["title", p.title], ["author", "Votino, D."], ["author", "Rasmussen, S."], ["author", "Cox, R."], ...(R ? [["publication_date", R.date.replaceAll("-", "/")], ["doi", R.doi]] : []), ["pdf_url", `https://flowjoe.app/research/files/${p.source}.pdf`]].map(([k, v]) => `  <meta name="citation_${k}" content="${v}" />\n`).join("");
   fs.mkdirSync(path.join(root, "research", p.slug), {recursive: true});
   fs.writeFileSync(path.join(root, "research", p.slug, "index.html"), page(`${p.title} | FlowJoe Research`, `${p.sub}. Paper ${p.n} of ${SERIES.title}.`, url, `
 <header class="r-head"><div class="container">
@@ -129,17 +133,17 @@ PAPERS.forEach((p, i) => {
   <h1>${p.title}</h1>
   <p class="r-sub">${p.sub}</p>
   <div class="r-headrow"><div><p class="r-by">D. Votino<sup>1</sup>, S. Rasmussen<sup>1</sup>, R. Cox<sup>2</sup><br /><small><sup>1</sup> Founders, FlowJoe · <sup>2</sup> Independent researcher</small></p>${status(p)}${reservation(p)}</div>
-  <p class="r-actions">${links[0].replace("<a ", '<a class="btn btn--primary" ')}${zenodo(p) ? `<a class="btn btn--ghost" href="${zenodo(p)}">View on Zenodo</a>` : ""}${R ? `<a class="btn btn--ghost" href="#cite">Cite this paper</a>` : ""}</p></div>
+  <p class="r-actions">${links[0].replace("<a ", '<a class="btn btn--primary" ')}${zenodo(p) ? `<a class="btn btn--ghost" href="${zenodo(p)}">View on Zenodo</a>` : ""}<a class="btn btn--ghost" href="#cite">Cite this paper</a></p></div>
 </div></header>
 <div class="container r-paper">
-  <aside><nav aria-label="On this page"><ol>${toc.map(([t, a]) => `<li><a href="#${a}">${t}</a></li>`).join("")}${R ? `<li><a href="#cite">Cite this paper</a></li>` : ""}</ol></nav></aside>
+  <aside><nav aria-label="On this page"><ol>${toc.map(([t, a]) => `<li><a href="#${a}">${t}</a></li>`).join("")}<li><a href="#cite">Cite this paper</a></li></ol></nav></aside>
   <div class="r-body">
     <section id="abstract" class="r-abstract"><h2>Abstract</h2><p>${inl(p.abstract)}</p><p class="r-keys"><b>Keywords</b> ${esc(p.keywords)}</p></section>
     <p class="r-lede">${inl(lede)}</p>${slots[p.slug].lede || ""}
     ${body.map((b) => b.html).join("\n    ")}
     <section id="scope"><h2>About the evidence</h2><dl class="r-scope">${p.scope.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl><p class="r-note">${esc(p.disclosure)}</p></section>
     ${links.length > 1 ? `<section id="supplement"><h2>Technical supplement</h2><ul class="r-files">${links.slice(1).map((l) => `<li>${l}</li>`).join("")}</ul></section>` : ""}
-    ${R ? `<section id="cite" class="r-cite"><h2>Cite this paper</h2><p id="cite-text">${esc(cite)}</p><button type="button" class="btn btn--sm btn--ghost" data-copy="cite-text">Copy citation</button><pre id="bib-text" tabindex="0">${esc(bib)}</pre><button type="button" class="btn btn--sm btn--ghost" data-copy="bib-text">Copy BibTeX</button></section>` : ""}
+    <section id="cite" class="r-cite"><h2>Cite this paper</h2><p id="cite-text">${esc(cite)}</p><button type="button" class="btn btn--sm btn--ghost" data-copy="cite-text">Copy citation</button><pre id="bib-text" tabindex="0">${esc(bib)}</pre><button type="button" class="btn btn--sm btn--ghost" data-copy="bib-text">Copy BibTeX</button></section>
   </div>
 </div>
 <section class="r-more"><h2 class="sr-only">The series</h2>${threadNav(p.slug)}<div class="container r-more__grid">${others.map((o) => `<a href="/research/${o.slug}/"><span>Paper ${o.n} · ${o.theme}</span><b>${o.title}</b><em>${o.tagline}</em></a>`).join("")}<a class="r-back" href="/research/">Back to Research</a></div></section>`, meta));
@@ -149,4 +153,4 @@ PAPERS.forEach((p, i) => {
 const FILES = [SERIES.pdf, ...PAPERS.map((p) => p.source + ".pdf"), "READING_PROJECT_CONTEXT.pdf", "PROJECT_INTELLIGENCE_EVIDENCE.zip"];
 fs.mkdirSync(path.join(root, "research/files"), {recursive: true});
 for (const f of FILES) fs.copyFileSync(path.join(src, f), path.join(root, "research/files", f));
-console.log(`Built 4 research pages (${released ? "preprints" : "author review drafts"}) and ${FILES.length} downloads`);
+console.log(`Built 4 research pages (${released ? "preprints" : "preprints with reserved DOIs"}) and ${FILES.length} downloads`);

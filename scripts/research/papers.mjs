@@ -1,6 +1,6 @@
 // One record per paper. Listings, paper pages, downloads, citations and page metadata all read from here.
-// release stays null while a paper is an author review draft. Once its DOI resolves, set {doi: "10.…", version: "…", date: "YYYY-MM-DD"} for
-// all three papers, put the release PDFs in the papers folder and rebuild: the label, DOI link, citation, BibTeX and citation metadata then appear.
+// Cite the public paper URL until Zenodo publication. Once all three DOIs resolve, add the final PDFs,
+// set release to {doi, version, date: "YYYY-MM-DD"} for each paper and rebuild for versioned citations.
 export const SERIES = {title: "The Architecture of Project Intelligence", subtitle: "Persistence, Collaboration and Portability in Human–AI Workspaces", pdf: "THE_ARCHITECTURE_OF_PROJECT_INTELLIGENCE.pdf"};
 export const PAPERS = [
   {n: "I", slug: "persistence", theme: "Persistence", tagline: "Knowledge stays usable throughout the project’s life cycle.", dimension: "Over time", source: "SECONDARY_AGENT_HARNESSES", key: "votino_persistence", release: null,
