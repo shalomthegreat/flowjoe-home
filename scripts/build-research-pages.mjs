@@ -108,7 +108,7 @@ const landing = `
   <h1>${SERIES.title}</h1>
   <p class="r-sub">${SERIES.subtitle}</p>
   <p class="r-by">${esc(intro[2].split("\n")[0].trim())}<br />D. Votino, S. Rasmussen, R. Cox</p>
-  <p class="r-by r-go">Read the papers (PDF) &nbsp; ${PAPERS.map((p) => `<a href="${href(p.source + ".pdf")}" aria-label="${p.n}. ${p.theme} — ${p.title} (PDF)">${p.n}.&nbsp;${p.theme}</a>`).join(" &middot; ")} &middot; <a href="${href(SERIES.pdf)}">Complete&nbsp;series</a></p>
+  <p class="r-by r-go">Read the papers (PDF) &nbsp; <a href="${href("EXECUTIVE_BRIEF.pdf")}">Executive&nbsp;brief</a> &middot; ${PAPERS.map((p) => `<a href="${href(p.source + ".pdf")}" aria-label="${p.n}. ${p.theme} — ${p.title} (PDF)">${p.n}.&nbsp;${p.theme}</a>`).join(" &middot; ")} &middot; <a href="${href(SERIES.pdf)}">Complete&nbsp;series</a></p>
   <p class="r-by">${inl(definition)}</p>
 </div>${threadNav()}</header>
 <section class="r-question"><div class="container"><blockquote>${esc(thesis)}</blockquote><div class="r-intro">${after.map(html).join("")}</div></div></section>
