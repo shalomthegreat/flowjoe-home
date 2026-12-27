@@ -5,7 +5,7 @@ import {SERIES, PAPERS} from "./research/papers.mjs"; import * as F from "./rese
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), src = path.resolve(process.argv[2] || "");
 const md = (f) => fs.readFileSync(path.join(src, f), "utf8");
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-const href = (u) => (/\.(pdf|zip)$/.test(u) ? "/research/files/" + u : u.startsWith("/research/") ? u + "/" : u);
+const href = (u) => (/\.(pdf|zip)$/.test(u) ? "/research/files/" + u + "?v=" + encodeURIComponent(edition) : u.startsWith("/research/") ? u + "/" : u);
 const inl = (s) => esc(s).replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, t, u) => `<a href="${href(u)}">${t}</a>`).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(/\*([^*]+)\*/g, "<em>$1</em>");
 const blocks = (t) => t.trim().split(/\n\s*\n/).map((b) => b.trim()).filter(Boolean);
 const html = (b) => (/^\d\. /.test(b) ? `<ol>${b.split("\n").map((l) => `<li>${inl(l.replace(/^\d\. /, ""))}</li>`).join("")}</ol>` : `<p>${inl(b)}</p>`);
@@ -16,12 +16,16 @@ for (const p of PAPERS) {
   if (released && !(/^10\.\d+\/\S+$/.test(p.release.doi) && p.release.version && /^\d{4}-\d\d-\d\d$/.test(p.release.date))) throw Error(`${p.slug}: release needs doi, version and date`);
   const m = md(p.source + ".md");
   if (!released) p.reservedDoi = need(m.match(/^Reserved DOI (10\.5281\/zenodo\.\d+)\s*$/m)?.[1], p.slug + " reserved DOI");
+  p.edition = p.release?.version || need(m.match(/^FlowJoe Science Team · v([^\s]+) ·/m)?.[1], p.slug + " manuscript version");
   p.title = m.match(/^# (.+)$/m)[1]; p.sub = m.match(/^\*(.+)\*$/m)[1];
   p.abstract = need(m.match(/## Abstract\s+([\s\S]+?)\n\s*\n/), "abstract")[1].trim();
   p.keywords = need(m.match(/\*\*Keywords\*\*\s+(.+)/), "keywords")[1].trim();
   p.disclosure = need(m.match(/^D\. Votino and S\. Rasmussen are founders.*$/m), "disclosure")[0];
   for (const [, t] of p.scope) if (!m.includes(t)) throw Error(`${p.slug}: scope text is not in the manuscript: ${t}`);
 }
+// The public filenames stay stable. A new edition must bypass cached copies of the previous downloads.
+const edition = PAPERS[0].edition;
+if (PAPERS.some((p) => p.edition !== edition)) throw Error("Use one edition for all three papers");
 const shell = fs.readFileSync(path.join(root, "pricing/index.html"), "utf8");
 const cut = (a, b) => { const i = shell.indexOf(a), j = shell.indexOf(b, i); return shell.slice(i, j + b.length); };
 const header = cut('<header class="nav"', "</header>").replace(' aria-current="page"', "").replace('<a href="/research/">', '<a href="/research/" aria-current="page">');
@@ -124,7 +128,7 @@ PAPERS.forEach((p, i) => {
     ? `  year      = {${R.date.slice(0, 4)}},\n  version   = {${R.version}},\n  publisher = {Zenodo},\n  doi       = {${R.doi}},`
     : `  howpublished = {FlowJoe Science Team},\n  note      = {Preprint, Paper ${p.n}},`;
   const bib = `@misc{${p.key},\n  author    = {Votino, D. and Rasmussen, S. and Cox, R.},\n  title     = {${p.title}},\n${publication}\n  url       = {${url}}\n}`;
-  const meta = [["title", p.title], ["author", "Votino, D."], ["author", "Rasmussen, S."], ["author", "Cox, R."], ...(R ? [["publication_date", R.date.replaceAll("-", "/")], ["doi", R.doi]] : []), ["pdf_url", `https://flowjoe.app/research/files/${p.source}.pdf`]].map(([k, v]) => `  <meta name="citation_${k}" content="${v}" />\n`).join("");
+  const meta = [["title", p.title], ["author", "Votino, D."], ["author", "Rasmussen, S."], ["author", "Cox, R."], ...(R ? [["publication_date", R.date.replaceAll("-", "/")], ["doi", R.doi]] : []), ["pdf_url", `https://flowjoe.app${href(p.source + ".pdf")}`]].map(([k, v]) => `  <meta name="citation_${k}" content="${v}" />\n`).join("");
   fs.mkdirSync(path.join(root, "research", p.slug), {recursive: true});
   fs.writeFileSync(path.join(root, "research", p.slug, "index.html"), page(`${p.title} | FlowJoe Research`, `${p.sub}. Paper ${p.n} of ${SERIES.title}.`, url, `
 <header class="r-head"><div class="container">
