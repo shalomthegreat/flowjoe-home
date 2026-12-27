@@ -122,7 +122,7 @@ fs.writeFileSync(path.join(root, "research/index.html"), page("Research | FlowJo
 
 /* Papers */
 const pages = md("RESEARCH_PAPER_PAGES.md").split(/^---$/m);
-const slots = {persistence: {"What the workspace remembers": F.booking, "Who controls the action?": F.control}, collaboration: {"One decision, different work": F.saturdayTeam}, portability: {"Reopening the reasoning behind a project": F.saturdayCopy, "Why the order people chose matters": F.islands}};
+const slots = {persistence: {"What the workspace remembers": F.projectMemory, "Who controls the action?": F.control}, collaboration: {"One decision, different work": F.sharedUnderstanding}, portability: {"Reopening the reasoning behind a project": F.portableKnowledge, "Why the order people chose matters": F.islands}};
 const id = (s) => s.toLowerCase().replace(/[^a-z]+/g, "-").replace(/-$/, "");
 PAPERS.forEach((p, i) => {
   const secs = pages[i].split(/^### /m), lede = blocks(secs[0]).at(-1); let files = "";
