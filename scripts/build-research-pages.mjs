@@ -67,7 +67,7 @@ const page = (title, desc, url, body, extra = "") => `<!DOCTYPE html>
   <meta name="twitter:image:alt" content="FlowJoe — a place where everything connects" />
 ${extra}  ${fonts}<link rel="stylesheet" href="/css/tokens.css" />
   <link rel="stylesheet" href="/css/styles.css" />
-  <link rel="stylesheet" href="/css/research.css" />
+  <link rel="stylesheet" href="/css/research.css?v=${encodeURIComponent(edition)}" />
 </head>
 <body class="research">
   <a class="skip-link" href="#main-content">Skip to main content</a>

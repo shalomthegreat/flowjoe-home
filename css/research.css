@@ -97,7 +97,8 @@
 .r-end h2, .r-body h2 { font-family: var(--font-serif); font-weight: 400; font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); line-height: 1.2; letter-spacing: -0.01em; }
 .r-end p { margin-top: 14px; line-height: 1.65; max-width: 62ch; }
 .r-files { list-style: none; margin-top: 18px; display: grid; gap: 12px; }
-.r-limits { grid-column: 1 / -1; padding-top: 24px; border-top: 1px solid var(--glass-border); } .r-limits p { color: var(--text-200); margin-top: 0; max-width: 80ch; }
+.r-limits { grid-column: 1 / -1; padding-top: 24px; border-top: 1px solid var(--glass-border); } .r-limits p { color: var(--text-200); margin-top: 0; max-width: none; }
+.r-limits p + p { margin-top: 1.65em; }
 
 /* Paper pages */
 .r-head { padding-block: clamp(36px, 4.5vw, 60px) clamp(36px, 4vw, 56px); }
