@@ -31,21 +31,49 @@ export function thread() {
   return `<svg viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"><g class="strands">${out.join("")}</g><path class="line" d="M0 118C70 118 170 84 250 84S420 116 500 116S680 76 750 76S920 104 1000 104"/></svg>`;
 }
 
-// One illustrative launch, with the same decision and review at both levels of the site.
-export const projectMemory = fig(S, `<div class="r-trace">
-  <div class="is-main"><small>Launch decision</small><b>Move every region to October 1.</b><span>Most regions could have launched on September 1. Why did they wait?</span></div>
-  <div><small>Supplier’s notice</small><b>One region lacks stock.</b><span>The shipment arrives on October 1.</span></div>
-  <div><small>Distributor agreement</small><b>All regions launch together.</b><span>A regional launch would break that commitment.</span></div>
-</div>`, "The notice explains the delay. The agreement explains its reach. A successor needs both to decide when to reconsider.", "Illustrative launch decision. The supplier cannot deliver to one region until October 1. The agreement requires a common start, so the company rules out a September 1 launch elsewhere.");
+// These three figures explain the proposed methods. Measured results remain in the papers.
+const diagram = (content) => `<svg viewBox="0 0 420 320" width="100%" aria-hidden="true" fill="#e9edf1" font-family="inherit" font-size="17" text-anchor="middle">${content}</svg>`;
+const lines = (d, stroke = "#7292ac") => `<path d="${d}" fill="none" stroke="${stroke}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`;
+const point = (x, y, color = "#85c9ff") => `<circle cx="${x}" cy="${y}" r="4" fill="${color}"/>`;
+const label = (x, y, title, note) => `<text x="${x}" y="${y}" fill="#f4f5f7" font-family="var(--font-serif)" font-size="21">${title}</text><text x="${x}" y="${y + 24}" fill="#bdc7d1" font-size="16">${note}</text>`;
+const amber = "#ffb166";
 
-export const sharedUnderstanding = fig(S, `<div class="r-trace">
-  <div class="is-main"><small>Release review</small><b>Both colleagues know the new date.</b><span>What does a customer hear with the screen turned off?</span></div>
-  <div><small>Website and title card</small><b>October 1</b><span>The page, on-screen date and captions match the decision.</span></div>
-  <div><small>Trailer audio · 00:18</small><b>September 1</b><span>The spoken invitation still gives the old date.</span></div>
-</div>`, "Replace the recording, listen to the new export and check the page and captions again. Record which versions passed review.", "Illustrative release review. Both colleagues know the launch moved to October 1, but at eighteen seconds the trailer still says September 1. Check the corrected recording as well as the text.");
+export const projectMemory = fig("Persistence.", diagram(`
+  ${label(90,25,"Research","What did we learn?")}
+  ${label(313,25,"Earlier attempts","What did we rule out?")}
+  ${lines("M90 67 V76 Q90 90 104 90 H149 Q163 90 163 104 V113 M313 67 V76 Q313 90 299 90 H177 Q163 90 163 104")}
+  ${point(90,67)}${point(313,67)}${point(163,113,amber)}
+  ${label(163,143,"A choice and its reasons","Which conditions mattered?")}
+  ${lines("M163 186 V236 M156 229 L163 236 170 229",amber)}
+  ${label(163,266,"Work and outcomes","What happened in practice?")}
+  ${lines("M293 268 H368 Q397 268 397 239 V120 Q397 90 367 90 H348 M356 83 L348 90 356 97",amber)}
+  <text x="382" y="184" fill="${amber}" font-size="16" transform="rotate(-90 382 184)">New evidence</text>
+`), "An outcome becomes evidence for further work. A person can retrace the reasoning. An agent can use those connections to find relevant sources, subject to access checks.", "Research and earlier attempts inform a choice. The outcome of acting on it becomes evidence that can change the next inquiry.");
 
-export const portableKnowledge = fig(S, `<div class="r-trace">
-  <div class="is-main"><small>A second product</small><b>Another delay. Must every region wait?</b><span>A successor follows the links from the earlier announcement to the supplier’s notice and the agreement.</span></div>
-  <div><small>Original terms</small><b>One date for all regions.</b><span>The first team waited until every region had stock.</span></div>
-  <div><small>New terms</small><b>Regional launches allowed.</b><span>Check inventory and recommend a launch where stock is ready.</span></div>
-</div>`, "The new team can reuse the review process. Check the agreement and verify the announcement customers receive in each region.", "Illustrative handoff. The first product required one common date. The second permits regional launches. The successor can reuse the reasoning, check the new terms and review each region’s announcement.");
+export const sharedUnderstanding = fig("Collaboration.", diagram(`
+  ${label(99,28,"Contributor A","Own sources and agent")}
+  ${label(321,28,"Contributor B","Own sources and agent")}
+  ${lines("M99 71 V118 M92 78 L99 71 106 78 M92 111 L99 118 106 111 M321 71 V118 M314 78 L321 71 328 78 M314 111 L321 118 328 111")}
+  <rect x="14" y="130" width="392" height="79" rx="8" fill="#ffb166" fill-opacity=".06" stroke="${amber}"/>
+  ${label(210,163,"Shared project record","Findings, decisions and revisions")}
+  ${lines("M210 209 V238 H64 V253 M210 238 H356 V253 M210 238 V253",amber)}
+  ${point(64,253,amber)}${point(210,253,amber)}${point(356,253,amber)}
+  <text x="64" y="280">Do we</text><text x="64" y="301">agree?</text>
+  <text x="210" y="280">Is the decision</text><text x="210" y="301">current?</text>
+  <text x="356" y="280">Does the</text><text x="356" y="301">work meet it?</text>
+`), "Contributors can compare findings and revisit the same record within their permissions. Their agents need no direct connection to one another. Each review question requires separate evidence.", "Two contributors using separate agents consult a shared project record. Review distinguishes agreement, current information and whether the work satisfies the decision.");
+
+const arrangement = (offset) => `<g transform="translate(${offset} 0)">
+  ${lines("M88 97 V118 H25 V137 M88 118 H151 V137")}
+  ${point(88,97,amber)}${point(25,137)}${point(151,137)}
+  <text x="88" y="80" fill="${amber}">Finding</text>
+  <text x="25" y="161" fill="#9ad3ff" font-size="16">Source</text><text x="151" y="161" fill="#9ad3ff" font-size="16">Note</text>
+</g>`;
+export const portableKnowledge = fig("Portability.", diagram(`
+  <text x="98" y="29" font-family="var(--font-serif)" font-size="21">Original workspace</text>
+  <text x="322" y="29" font-family="var(--font-serif)" font-size="21">Receiving tool</text>
+  ${arrangement(10)}${arrangement(234)}
+  ${lines("M98 182 V205 L98 212 M322 212 V182 M315 189 L322 182 329 189",amber)}
+  <rect x="14" y="212" width="392" height="87" rx="8" fill="#ffb166" fill-opacity=".06" stroke="${amber}"/>
+  ${label(210,247,"One Smart Repo revision","Files, notes, order, layout and links")}
+`), "The proposed method preserves relationships with the files they explain. A compatible reader can reconstruct selected relationships. The receiving workspace determines what anyone may do next.", "A finding stays connected to its source and an annotation. A Smart Repo stores the relationships with the files so a receiving tool can recover them.");
