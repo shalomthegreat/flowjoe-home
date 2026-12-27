@@ -95,9 +95,14 @@ const definition = need(intro.find((b) => b.startsWith("**Project intelligence**
 const thesis = need(intro.find((b) => b.startsWith("> ")), "series thesis").slice(2);
 const after = intro.slice(3).filter((b) => b !== definition && !b.startsWith("> "));
 const part = (h) => { const s = need(parts.find((x) => x.startsWith(h)), h); return blocks(s.slice(s.indexOf("\n"))); };
-const landFig = {I: F.projectMemory, II: F.sharedUnderstanding, III: F.portableKnowledge};
+const landFig = {
+  I: [F.projectMemory, "launch-decision", 892, 500, "FlowJoe project tree with the October 1 decision, supplier’s notice, distributor agreement and rejected regional launch."],
+  II: [F.sharedUnderstanding, "trailer-review", 1474, 686, "FlowJoe links the October 1 title card to a review note flagging the spoken September 1 invitation at 00:18."],
+  III: [F.portableKnowledge, "distributor-terms", 1474, 686, "Two linked records in FlowJoe compare the first product’s common launch date with the second product’s permission to start sales by region."],
+};
 const rows = PAPERS.map((p) => { const b = part(`${p.n}. ${p.theme}`), text = b.slice(2, -1), link = b.at(-1);
-  return `<article class="r-row" id="${p.slug}"><div class="r-row__text"><h2><span>${p.n}</span> ${p.theme}</h2><p class="r-tag">${esc(p.tagline)}</p><h3><a href="/research/${p.slug}/">${p.title}</a></h3><p><em>${esc(p.sub)}</em></p>${reservation(p)}${text.map(html).join("")}<p class="r-go">${inl(link)}${zenodo(p) ? ` &middot; <a href="${zenodo(p)}" aria-label="View on Zenodo — Paper ${p.n}">View on Zenodo</a>` : ""}</p></div>${landFig[p.n]}</article>`; }).join("");
+  const [figure, file, width, height, alt] = landFig[p.n];
+  return `<article class="r-row" id="${p.slug}"><div class="r-row__text"><h2><span>${p.n}</span> ${p.theme}</h2><p class="r-tag">${esc(p.tagline)}</p><h3><a href="/research/${p.slug}/">${p.title}</a></h3><p><em>${esc(p.sub)}</em></p>${reservation(p)}${text.map(html).join("")}<p class="r-go">${inl(link)}${zenodo(p) ? ` &middot; <a href="${zenodo(p)}" aria-label="View on Zenodo — Paper ${p.n}">View on Zenodo</a>` : ""}</p></div><div class="r-fig__body"><img src="/research/images/${file}.webp" width="${width}" height="${height}" loading="lazy" decoding="async" alt="${esc(alt)}" style="width:100%;height:auto;border-radius:12px" />${figure}</div></article>`; }).join("");
 const list = (h) => { const b = part(h), out = [], links = [];
   for (const x of b) x.startsWith("[") ? links.push(...x.split("\n").map((l) => `<li>${inl(l.trim())}</li>`)) : out.push(html(x));
   return {text: out, links: `<ul class="r-files">${links.join("")}</ul>`}; };
