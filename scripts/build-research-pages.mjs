@@ -150,7 +150,7 @@ PAPERS.forEach((p, i) => {
 });
 
 /* Downloads: only the files the pages link to */
-const FILES = [SERIES.pdf, ...PAPERS.map((p) => p.source + ".pdf"), "READING_PROJECT_CONTEXT.pdf", "PROJECT_INTELLIGENCE_EVIDENCE.zip"];
+const FILES = [SERIES.pdf, "EXECUTIVE_BRIEF.pdf", ...PAPERS.map((p) => p.source + ".pdf"), "READING_PROJECT_CONTEXT.pdf", "PROJECT_INTELLIGENCE_EVIDENCE.zip"];
 fs.mkdirSync(path.join(root, "research/files"), {recursive: true});
 for (const f of FILES) fs.copyFileSync(path.join(src, f), path.join(root, "research/files", f));
 console.log(`Built 4 research pages (${released ? "preprints" : "preprints with reserved DOIs"}) and ${FILES.length} downloads`);
