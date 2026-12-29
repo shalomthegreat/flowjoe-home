@@ -67,7 +67,7 @@ const page = (title, desc, url, body, extra = "") => `<!DOCTYPE html>
   <meta name="twitter:image:alt" content="FlowJoe — a place where everything connects" />
 ${extra}  ${fonts}<link rel="stylesheet" href="/css/tokens.css" />
   <link rel="stylesheet" href="/css/styles.css" />
-  <link rel="stylesheet" href="/css/research.css?v=${encodeURIComponent(edition)}" />
+  <link rel="stylesheet" href="/css/research.css?v=${encodeURIComponent(edition)}${url === "https://flowjoe.app/research/" ? "-podcast-1" : ""}" />
 </head>
 <body class="research">
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -112,6 +112,19 @@ const landing = `
   <p class="r-sub">${SERIES.subtitle}</p>
   <p class="r-by">${esc(intro[2].split("\n")[0].trim())}<br />D. Votino, S. Rasmussen, R. Cox</p>
   <p class="r-by r-go">Read the papers (PDF) &nbsp; <a href="${href("EXECUTIVE_BRIEF.pdf")}">Executive&nbsp;brief</a> &middot; ${PAPERS.map((p) => `<a href="${href(p.source + ".pdf")}" aria-label="${p.n}. ${p.theme} — ${p.title} (PDF)">${p.n}.&nbsp;${p.theme}</a>`).join(" &middot; ")} &middot; <a href="${href(SERIES.pdf)}">Complete&nbsp;series</a></p>
+  <section class="r-podcast" aria-labelledby="r-podcast-title">
+    <div class="r-podcast__copy">
+      <h2 id="r-podcast-title">NotebookLM Deep Dive Podcast <span>· 43 min</span></h2>
+      <p>Listen to an AI-generated discussion of the three research papers on persistence, collaboration and portability.</p>
+    </div>
+    <div class="r-podcast__player">
+      <audio controls preload="none" aria-label="Listen to the NotebookLM Deep Dive Podcast">
+        <source src="/research/files/flowjoe-notebooklm-deep-dive-2026-12.m4a" type="audio/mp4" />
+        Your browser does not support embedded audio.
+      </audio>
+      <a href="/research/files/flowjoe-notebooklm-deep-dive-2026-12.m4a">Open audio file (M4A)</a>
+    </div>
+  </section>
   <p class="r-by">${inl(definition)}</p>
 </div>${threadNav()}</header>
 <section class="r-question"><div class="container"><blockquote>${esc(thesis)}</blockquote><div class="r-intro">${after.map(html).join("")}</div></div></section>

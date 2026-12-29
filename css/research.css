@@ -13,6 +13,25 @@
 .r-status a { margin-left: 12px; color: var(--amber-300); overflow-wrap: anywhere; }
 .r-status > span { display: inline-block; padding: 4px 12px; border: 1px solid var(--glass-border-strong); border-radius: var(--radius-sm); }
 
+/* The research audio companion sits with the primary source links, not in a separate hero. */
+.r-podcast {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 330px); align-items: center;
+  gap: 12px 24px; max-width: 900px; margin-top: 18px; padding: 16px 20px;
+  border: 1px solid var(--glass-border-strong); border-radius: var(--radius-sm); background: var(--bg-900);
+}
+.r-podcast h2 { font-size: 0.98rem; font-weight: 600; color: var(--text-100); line-height: 1.45; }
+.r-podcast h2 span { color: var(--text-300); font-size: 0.86rem; font-weight: 400; white-space: nowrap; }
+.r-podcast__copy p { margin-top: 4px; font-size: 0.88rem; color: var(--text-300); line-height: 1.5; }
+.r-podcast__player { min-width: 0; display: grid; gap: 4px; }
+.r-podcast audio { display: block; width: 100%; max-width: 100%; min-width: 0; height: 44px; color-scheme: dark; }
+.r-podcast audio:focus-visible { outline: 2px solid var(--cyan-400); outline-offset: 4px; border-radius: 20px; }
+.r-podcast__player a { color: var(--amber-300); font-size: 0.82rem; text-decoration: underline; text-underline-offset: 3px; justify-self: end; min-block-size: 24px; display: inline-flex; align-items: center; }
+@media (max-width: 700px) {
+  .r-podcast { grid-template-columns: minmax(0, 1fr); padding: 14px 16px; }
+  .r-podcast audio { height: 48px; }
+  .r-podcast__player a { justify-self: start; }
+}
+
 .r-thread { position: relative; margin-top: clamp(20px, 3vw, 40px); }
 .r-thread svg { width: 100%; height: clamp(150px, 19vw, 270px); }
 .r-thread path { fill: none; vector-effect: non-scaling-stroke; }
