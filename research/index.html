@@ -30,7 +30,7 @@
 
   <link rel="stylesheet" href="/css/tokens.css" />
   <link rel="stylesheet" href="/css/styles.css" />
-  <link rel="stylesheet" href="/css/research.css?v=1.0-rc13-podcast-1" />
+  <link rel="stylesheet" href="/css/research.css?v=1.0-rc13-podcast-2" />
 </head>
 <body class="research">
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -81,6 +81,27 @@
         <source src="/research/files/flowjoe-notebooklm-deep-dive-2026-12.m4a" type="audio/mp4" />
         Your browser does not support embedded audio.
       </audio>
+      <div class="r-podcast__custom" data-podcast-controls hidden>
+        <button class="r-podcast__play" type="button" data-podcast-play aria-label="Play podcast" title="Play podcast">
+          <svg class="r-podcast__play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5 19 12 8 18.5z" fill="currentColor" /></svg>
+          <svg class="r-podcast__pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zm6 0h4v14h-4z" fill="currentColor" /></svg>
+        </button>
+        <div class="r-podcast__timeline">
+          <input class="r-podcast__seek" data-podcast-seek type="range" min="0" max="2588.49" step="1" value="0" aria-label="Seek podcast" aria-valuetext="0 minutes 0 seconds of 43 minutes 8 seconds" />
+          <div class="r-podcast__meta">
+            <span class="r-podcast__times"><span data-podcast-elapsed>0:00</span><span class="r-podcast__time-divider">/</span><span data-podcast-duration>43:08</span></span>
+            <div class="r-podcast__tools">
+              <select class="r-podcast__speed" data-podcast-speed aria-label="Playback speed" title="Playback speed">
+                <option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="1.75">1.75×</option><option value="2">2×</option>
+              </select>
+              <button class="r-podcast__mute" type="button" data-podcast-mute aria-label="Mute podcast" aria-pressed="false" title="Mute podcast">
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" /><path class="r-podcast__volume-waves" d="M16 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12" /><path class="r-podcast__volume-slash" d="m16 9 5 6m0-6-5 6" /></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <p class="r-podcast__status" data-podcast-status role="status" hidden></p>
+      </div>
       <a href="/research/files/flowjoe-notebooklm-deep-dive-2026-12.m4a">Open audio file (M4A)</a>
     </div>
   </section>
@@ -191,5 +212,6 @@
   </footer>
   <script src="/js/main.js"></script>
   <script src="/js/research-thread.js"></script>
+  <script src="/js/research-podcast.js?v=2"></script>
 </body>
 </html>
