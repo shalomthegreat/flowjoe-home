@@ -115,7 +115,7 @@ const landing = `
   <section class="r-podcast" aria-labelledby="r-podcast-title">
     <div class="r-podcast__copy">
       <h2 id="r-podcast-title">NotebookLM Deep Dive Podcast <span>· 43 min</span></h2>
-      <p>Listen to an AI-generated discussion of the three research papers on persistence, collaboration and portability.</p>
+      <p>Listen to an AI-generated discussion of the three research papers on persistence, collaboration and portability, based on the RC13 edition.</p>
     </div>
     <div class="r-podcast__player">
       <audio controls preload="none" aria-label="Listen to the NotebookLM Deep Dive Podcast">
